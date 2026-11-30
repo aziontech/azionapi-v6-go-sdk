@@ -185,12 +185,6 @@ func (a *EnvironmentsVersionsAPIService) ListEnvironmentVersionsExecute(r ApiLis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 
 	if r.createdAtGte != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "created_at__gte", r.createdAtGte, "form", "")
@@ -443,12 +437,6 @@ func (a *EnvironmentsVersionsAPIService) RetrieveEnvironmentVersionExecute(r Api
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 	if strlen(r.versionId) < 8 {
 		return localVarReturnValue, nil, reportError("versionId must have at least 8 elements")
 	}
@@ -650,12 +638,6 @@ func (a *EnvironmentsVersionsAPIService) RevertEnvironmentVersionExecute(r ApiRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 	if strlen(r.versionId) < 8 {
 		return localVarReturnValue, nil, reportError("versionId must have at least 8 elements")
 	}

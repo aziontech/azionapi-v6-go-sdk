@@ -24,11 +24,11 @@ var _ MappedNullable = &DeploymentRequest{}
 type DeploymentRequest struct {
 	Name string `json:"name"`
 	Description NullableString `json:"description"`
-	// * `STRICT` - STRICT * `FLEXIBLE` - FLEXIBLE
+	// A deployment with deployment_policy latest always stores STRICT, whatever value is sent.  * `STRICT` - STRICT * `FLEXIBLE` - FLEXIBLE
 	BindingPolicy string `json:"binding_policy"`
 	// * `single_version` - single_version * `versioned_urls` - versioned_urls * `latest` - latest
 	DeploymentPolicy *string `json:"deployment_policy,omitempty"`
-	StrategyDefaults DeploymentStrategyDefaults `json:"strategy_defaults"`
+	StrategyDefaults DeploymentCreateRequestStrategyDefaults `json:"strategy_defaults"`
 }
 
 type _DeploymentRequest DeploymentRequest
@@ -37,7 +37,7 @@ type _DeploymentRequest DeploymentRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeploymentRequest(name string, description NullableString, bindingPolicy string, strategyDefaults DeploymentStrategyDefaults) *DeploymentRequest {
+func NewDeploymentRequest(name string, description NullableString, bindingPolicy string, strategyDefaults DeploymentCreateRequestStrategyDefaults) *DeploymentRequest {
 	this := DeploymentRequest{}
 	this.Name = name
 	this.Description = description
@@ -161,9 +161,9 @@ func (o *DeploymentRequest) SetDeploymentPolicy(v string) {
 }
 
 // GetStrategyDefaults returns the StrategyDefaults field value
-func (o *DeploymentRequest) GetStrategyDefaults() DeploymentStrategyDefaults {
+func (o *DeploymentRequest) GetStrategyDefaults() DeploymentCreateRequestStrategyDefaults {
 	if o == nil {
-		var ret DeploymentStrategyDefaults
+		var ret DeploymentCreateRequestStrategyDefaults
 		return ret
 	}
 
@@ -172,7 +172,7 @@ func (o *DeploymentRequest) GetStrategyDefaults() DeploymentStrategyDefaults {
 
 // GetStrategyDefaultsOk returns a tuple with the StrategyDefaults field value
 // and a boolean to check if the value has been set.
-func (o *DeploymentRequest) GetStrategyDefaultsOk() (*DeploymentStrategyDefaults, bool) {
+func (o *DeploymentRequest) GetStrategyDefaultsOk() (*DeploymentCreateRequestStrategyDefaults, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -180,7 +180,7 @@ func (o *DeploymentRequest) GetStrategyDefaultsOk() (*DeploymentStrategyDefaults
 }
 
 // SetStrategyDefaults sets field value
-func (o *DeploymentRequest) SetStrategyDefaults(v DeploymentStrategyDefaults) {
+func (o *DeploymentRequest) SetStrategyDefaults(v DeploymentCreateRequestStrategyDefaults) {
 	o.StrategyDefaults = v
 }
 

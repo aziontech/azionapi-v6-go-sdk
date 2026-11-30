@@ -22,7 +22,7 @@ var _ MappedNullable = &ResourceHierarchyResponseData{}
 
 // ResourceHierarchyResponseData struct for ResourceHierarchyResponseData
 type ResourceHierarchyResponseData struct {
-	DeploymentId string `json:"deployment_id"`
+	DeploymentId int64 `json:"deployment_id"`
 	ActiveReleaseId NullableString `json:"active_release_id"`
 	Resources ResourceHierarchyResponseDataResources `json:"resources"`
 }
@@ -33,7 +33,7 @@ type _ResourceHierarchyResponseData ResourceHierarchyResponseData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResourceHierarchyResponseData(deploymentId string, activeReleaseId NullableString, resources ResourceHierarchyResponseDataResources) *ResourceHierarchyResponseData {
+func NewResourceHierarchyResponseData(deploymentId int64, activeReleaseId NullableString, resources ResourceHierarchyResponseDataResources) *ResourceHierarchyResponseData {
 	this := ResourceHierarchyResponseData{}
 	this.DeploymentId = deploymentId
 	this.ActiveReleaseId = activeReleaseId
@@ -50,9 +50,9 @@ func NewResourceHierarchyResponseDataWithDefaults() *ResourceHierarchyResponseDa
 }
 
 // GetDeploymentId returns the DeploymentId field value
-func (o *ResourceHierarchyResponseData) GetDeploymentId() string {
+func (o *ResourceHierarchyResponseData) GetDeploymentId() int64 {
 	if o == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -61,7 +61,7 @@ func (o *ResourceHierarchyResponseData) GetDeploymentId() string {
 
 // GetDeploymentIdOk returns a tuple with the DeploymentId field value
 // and a boolean to check if the value has been set.
-func (o *ResourceHierarchyResponseData) GetDeploymentIdOk() (*string, bool) {
+func (o *ResourceHierarchyResponseData) GetDeploymentIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,7 +69,7 @@ func (o *ResourceHierarchyResponseData) GetDeploymentIdOk() (*string, bool) {
 }
 
 // SetDeploymentId sets field value
-func (o *ResourceHierarchyResponseData) SetDeploymentId(v string) {
+func (o *ResourceHierarchyResponseData) SetDeploymentId(v int64) {
 	o.DeploymentId = v
 }
 

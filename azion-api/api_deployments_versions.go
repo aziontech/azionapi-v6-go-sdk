@@ -83,12 +83,6 @@ func (a *DeploymentsVersionsAPIService) CancelDeploymentVersionBuildExecute(r Ap
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.versionId) < 8 {
 		return localVarReturnValue, nil, reportError("versionId must have at least 8 elements")
 	}
@@ -424,12 +418,6 @@ func (a *DeploymentsVersionsAPIService) ListDeploymentVersionsExecute(r ApiListD
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	if r.createdAtGte != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "created_at__gte", r.createdAtGte, "form", "")
@@ -682,12 +670,6 @@ func (a *DeploymentsVersionsAPIService) RetrieveDeploymentVersionExecute(r ApiRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.versionId) < 8 {
 		return localVarReturnValue, nil, reportError("versionId must have at least 8 elements")
 	}
@@ -889,12 +871,6 @@ func (a *DeploymentsVersionsAPIService) RevertDeploymentVersionExecute(r ApiReve
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.versionId) < 8 {
 		return localVarReturnValue, nil, reportError("versionId must have at least 8 elements")
 	}

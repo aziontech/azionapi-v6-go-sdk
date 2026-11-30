@@ -43,7 +43,7 @@ type EnvironmentVersion struct {
 	LastModified NullableTime `json:"last_modified,omitempty"`
 	CreatedBy NullableString `json:"created_by,omitempty"`
 	LastEditor NullableString `json:"last_editor,omitempty"`
-	EnvironmentId *string `json:"environment_id,omitempty"`
+	EnvironmentId *int64 `json:"environment_id,omitempty"`
 	// Identifier of the version this one was copied from, or null.
 	SourceVersionId NullableString `json:"source_version_id,omitempty"`
 	// Data of the version.
@@ -626,9 +626,9 @@ func (o *EnvironmentVersion) UnsetLastEditor() {
 }
 
 // GetEnvironmentId returns the EnvironmentId field value if set, zero value otherwise.
-func (o *EnvironmentVersion) GetEnvironmentId() string {
+func (o *EnvironmentVersion) GetEnvironmentId() int64 {
 	if o == nil || IsNil(o.EnvironmentId) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.EnvironmentId
@@ -636,7 +636,7 @@ func (o *EnvironmentVersion) GetEnvironmentId() string {
 
 // GetEnvironmentIdOk returns a tuple with the EnvironmentId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EnvironmentVersion) GetEnvironmentIdOk() (*string, bool) {
+func (o *EnvironmentVersion) GetEnvironmentIdOk() (*int64, bool) {
 	if o == nil || IsNil(o.EnvironmentId) {
 		return nil, false
 	}
@@ -652,8 +652,8 @@ func (o *EnvironmentVersion) HasEnvironmentId() bool {
 	return false
 }
 
-// SetEnvironmentId gets a reference to the given string and assigns it to the EnvironmentId field.
-func (o *EnvironmentVersion) SetEnvironmentId(v string) {
+// SetEnvironmentId gets a reference to the given int64 and assigns it to the EnvironmentId field.
+func (o *EnvironmentVersion) SetEnvironmentId(v int64) {
 	o.EnvironmentId = &v
 }
 

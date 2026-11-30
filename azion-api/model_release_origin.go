@@ -24,9 +24,9 @@ var _ MappedNullable = &ReleaseOrigin{}
 type ReleaseOrigin struct {
 	// * `manual` - manual * `api` - api * `cli` - cli * `promotion` - promotion
 	Type string `json:"type"`
-	SourceEnvironmentId NullableString `json:"source_environment_id"`
+	SourceEnvironmentId NullableInt64 `json:"source_environment_id"`
 	SourceReleaseId NullableString `json:"source_release_id"`
-	PromotedFrom NullableString `json:"promoted_from"`
+	PromotedFrom NullableInt64 `json:"promoted_from"`
 }
 
 type _ReleaseOrigin ReleaseOrigin
@@ -35,7 +35,7 @@ type _ReleaseOrigin ReleaseOrigin
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReleaseOrigin(type_ string, sourceEnvironmentId NullableString, sourceReleaseId NullableString, promotedFrom NullableString) *ReleaseOrigin {
+func NewReleaseOrigin(type_ string, sourceEnvironmentId NullableInt64, sourceReleaseId NullableString, promotedFrom NullableInt64) *ReleaseOrigin {
 	this := ReleaseOrigin{}
 	this.Type = type_
 	this.SourceEnvironmentId = sourceEnvironmentId
@@ -77,10 +77,10 @@ func (o *ReleaseOrigin) SetType(v string) {
 }
 
 // GetSourceEnvironmentId returns the SourceEnvironmentId field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *ReleaseOrigin) GetSourceEnvironmentId() string {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *ReleaseOrigin) GetSourceEnvironmentId() int64 {
 	if o == nil || o.SourceEnvironmentId.Get() == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -90,7 +90,7 @@ func (o *ReleaseOrigin) GetSourceEnvironmentId() string {
 // GetSourceEnvironmentIdOk returns a tuple with the SourceEnvironmentId field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ReleaseOrigin) GetSourceEnvironmentIdOk() (*string, bool) {
+func (o *ReleaseOrigin) GetSourceEnvironmentIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,7 +98,7 @@ func (o *ReleaseOrigin) GetSourceEnvironmentIdOk() (*string, bool) {
 }
 
 // SetSourceEnvironmentId sets field value
-func (o *ReleaseOrigin) SetSourceEnvironmentId(v string) {
+func (o *ReleaseOrigin) SetSourceEnvironmentId(v int64) {
 	o.SourceEnvironmentId.Set(&v)
 }
 
@@ -129,10 +129,10 @@ func (o *ReleaseOrigin) SetSourceReleaseId(v string) {
 }
 
 // GetPromotedFrom returns the PromotedFrom field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *ReleaseOrigin) GetPromotedFrom() string {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *ReleaseOrigin) GetPromotedFrom() int64 {
 	if o == nil || o.PromotedFrom.Get() == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -142,7 +142,7 @@ func (o *ReleaseOrigin) GetPromotedFrom() string {
 // GetPromotedFromOk returns a tuple with the PromotedFrom field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ReleaseOrigin) GetPromotedFromOk() (*string, bool) {
+func (o *ReleaseOrigin) GetPromotedFromOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -150,7 +150,7 @@ func (o *ReleaseOrigin) GetPromotedFromOk() (*string, bool) {
 }
 
 // SetPromotedFrom sets field value
-func (o *ReleaseOrigin) SetPromotedFrom(v string) {
+func (o *ReleaseOrigin) SetPromotedFrom(v int64) {
 	o.PromotedFrom.Set(&v)
 }
 

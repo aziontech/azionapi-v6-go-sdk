@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **LastModified** | Pointer to **NullableTime** |  | [optional] 
 **CreatedBy** | Pointer to **NullableString** |  | [optional] 
 **LastEditor** | Pointer to **NullableString** |  | [optional] 
-**EnvironmentId** | Pointer to **string** |  | [optional] 
+**EnvironmentId** | Pointer to **int64** |  | [optional] 
 **SourceVersionId** | Pointer to **NullableString** | Identifier of the version this one was copied from, or null. | [optional] 
 **Snapshot** | Pointer to **map[string]interface{}** | Data of the version. | [optional] 
 **ReadyAt** | Pointer to **NullableTime** | When this version became ready. | [optional] 
@@ -488,20 +488,20 @@ HasLastEditor returns a boolean if a field has been set.
 UnsetLastEditor ensures that no value is present for LastEditor, not even an explicit nil
 ### GetEnvironmentId
 
-`func (o *EnvironmentVersion) GetEnvironmentId() string`
+`func (o *EnvironmentVersion) GetEnvironmentId() int64`
 
 GetEnvironmentId returns the EnvironmentId field if non-nil, zero value otherwise.
 
 ### GetEnvironmentIdOk
 
-`func (o *EnvironmentVersion) GetEnvironmentIdOk() (*string, bool)`
+`func (o *EnvironmentVersion) GetEnvironmentIdOk() (*int64, bool)`
 
 GetEnvironmentIdOk returns a tuple with the EnvironmentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnvironmentId
 
-`func (o *EnvironmentVersion) SetEnvironmentId(v string)`
+`func (o *EnvironmentVersion) SetEnvironmentId(v int64)`
 
 SetEnvironmentId sets EnvironmentId field to given value.
 

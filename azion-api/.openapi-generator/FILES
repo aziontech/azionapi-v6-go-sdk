@@ -238,6 +238,7 @@ docs/DependencyEntry.md
 docs/DependencyEntryRequest.md
 docs/Deployment.md
 docs/DeploymentCreateRequest.md
+docs/DeploymentCreateRequestStrategyDefaults.md
 docs/DeploymentRequest.md
 docs/DeploymentResponse.md
 docs/DeploymentRetrieveResponse.md
@@ -904,6 +905,7 @@ model_dependency_entry.go
 model_dependency_entry_request.go
 model_deployment.go
 model_deployment_create_request.go
+model_deployment_create_request_strategy_defaults.go
 model_deployment_request.go
 model_deployment_response.go
 model_deployment_retrieve_response.go

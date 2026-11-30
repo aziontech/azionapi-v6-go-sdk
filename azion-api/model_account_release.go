@@ -22,7 +22,7 @@ var _ MappedNullable = &AccountRelease{}
 // AccountRelease struct for AccountRelease
 type AccountRelease struct {
 	Id *string `json:"id,omitempty"`
-	DeploymentId *string `json:"deployment_id,omitempty"`
+	DeploymentId *int64 `json:"deployment_id,omitempty"`
 	Resources []ReleaseResourcesInner `json:"resources,omitempty"`
 	// * `ACTIVE` - ACTIVE * `CANDIDATE` - CANDIDATE * `VALID_URL` - VALID_URL * `INACTIVE` - INACTIVE
 	TrafficRole *string `json:"traffic_role,omitempty"`
@@ -91,9 +91,9 @@ func (o *AccountRelease) SetId(v string) {
 }
 
 // GetDeploymentId returns the DeploymentId field value if set, zero value otherwise.
-func (o *AccountRelease) GetDeploymentId() string {
+func (o *AccountRelease) GetDeploymentId() int64 {
 	if o == nil || IsNil(o.DeploymentId) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.DeploymentId
@@ -101,7 +101,7 @@ func (o *AccountRelease) GetDeploymentId() string {
 
 // GetDeploymentIdOk returns a tuple with the DeploymentId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AccountRelease) GetDeploymentIdOk() (*string, bool) {
+func (o *AccountRelease) GetDeploymentIdOk() (*int64, bool) {
 	if o == nil || IsNil(o.DeploymentId) {
 		return nil, false
 	}
@@ -117,8 +117,8 @@ func (o *AccountRelease) HasDeploymentId() bool {
 	return false
 }
 
-// SetDeploymentId gets a reference to the given string and assigns it to the DeploymentId field.
-func (o *AccountRelease) SetDeploymentId(v string) {
+// SetDeploymentId gets a reference to the given int64 and assigns it to the DeploymentId field.
+func (o *AccountRelease) SetDeploymentId(v int64) {
 	o.DeploymentId = &v
 }
 
