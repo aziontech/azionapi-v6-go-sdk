@@ -20,6 +20,7 @@ var _ MappedNullable = &ConnectorVersionCreateRequest{}
 
 // ConnectorVersionCreateRequest A new version cloned from source_version, or from the latest ready version when it is omitted. Resource fields sent alongside are applied to the clone.
 type ConnectorVersionCreateRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	// The connector's current type. Optional, and no other type is accepted.
 	Type *string `json:"type,omitempty"`

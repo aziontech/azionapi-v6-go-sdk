@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Address** | Pointer to **string** | IPv4/IPv6 address or CNAME to resolve | [optional] 
+**Address** | Pointer to **string** | IPv4/IPv6 address or CNAME to resolve. Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 **HttpPort** | Pointer to **int32** | Port number for HTTP connections | [optional] 
 **HttpsPort** | Pointer to **int32** | Port number for HTTPS connections | [optional] 
 **Modules** | Pointer to [**NullablePatchedAddressModulesRequest**](PatchedAddressModulesRequest.md) |  | [optional] 

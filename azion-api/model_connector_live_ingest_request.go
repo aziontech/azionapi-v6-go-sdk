@@ -22,6 +22,7 @@ var _ MappedNullable = &ConnectorLiveIngestRequest{}
 
 // ConnectorLiveIngestRequest struct for ConnectorLiveIngestRequest
 type ConnectorLiveIngestRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name string `json:"name"`
 	Type string `json:"type"`
 	Attributes ConnectorLiveIngestAttributesRequest `json:"attributes"`

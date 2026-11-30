@@ -20,6 +20,7 @@ var _ MappedNullable = &PatchedFunctionRequest{}
 
 // PatchedFunctionRequest struct for PatchedFunctionRequest
 type PatchedFunctionRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	// * `azion_js` - Azion JavaScript
 	Runtime *string `json:"runtime,omitempty"`

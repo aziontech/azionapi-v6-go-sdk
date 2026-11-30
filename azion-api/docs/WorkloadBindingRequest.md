@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EnvironmentId** | **string** |  | 
-**DeploymentId** | **string** |  | 
+**EnvironmentId** | **int64** |  | 
+**DeploymentId** | **int64** |  | 
 **Domains** | Pointer to [**[]PatchedWorkloadBindingRequestDomainsInner**](PatchedWorkloadBindingRequestDomainsInner.md) |  | [optional] 
 
 ## Methods
 
 ### NewWorkloadBindingRequest
 
-`func NewWorkloadBindingRequest(environmentId string, deploymentId string, ) *WorkloadBindingRequest`
+`func NewWorkloadBindingRequest(environmentId int64, deploymentId int64, ) *WorkloadBindingRequest`
 
 NewWorkloadBindingRequest instantiates a new WorkloadBindingRequest object
 This constructor will assign default values to properties that have it defined,
@@ -29,40 +29,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetEnvironmentId
 
-`func (o *WorkloadBindingRequest) GetEnvironmentId() string`
+`func (o *WorkloadBindingRequest) GetEnvironmentId() int64`
 
 GetEnvironmentId returns the EnvironmentId field if non-nil, zero value otherwise.
 
 ### GetEnvironmentIdOk
 
-`func (o *WorkloadBindingRequest) GetEnvironmentIdOk() (*string, bool)`
+`func (o *WorkloadBindingRequest) GetEnvironmentIdOk() (*int64, bool)`
 
 GetEnvironmentIdOk returns a tuple with the EnvironmentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnvironmentId
 
-`func (o *WorkloadBindingRequest) SetEnvironmentId(v string)`
+`func (o *WorkloadBindingRequest) SetEnvironmentId(v int64)`
 
 SetEnvironmentId sets EnvironmentId field to given value.
 
 
 ### GetDeploymentId
 
-`func (o *WorkloadBindingRequest) GetDeploymentId() string`
+`func (o *WorkloadBindingRequest) GetDeploymentId() int64`
 
 GetDeploymentId returns the DeploymentId field if non-nil, zero value otherwise.
 
 ### GetDeploymentIdOk
 
-`func (o *WorkloadBindingRequest) GetDeploymentIdOk() (*string, bool)`
+`func (o *WorkloadBindingRequest) GetDeploymentIdOk() (*int64, bool)`
 
 GetDeploymentIdOk returns a tuple with the DeploymentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeploymentId
 
-`func (o *WorkloadBindingRequest) SetDeploymentId(v string)`
+`func (o *WorkloadBindingRequest) SetDeploymentId(v int64)`
 
 SetDeploymentId sets DeploymentId field to given value.
 

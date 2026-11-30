@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **Addresses** | [**[]AddressRequest**](AddressRequest.md) |  | 
 **ConnectionOptions** | Pointer to [**HTTPConnectionOptionsRequest**](HTTPConnectionOptionsRequest.md) |  | [optional] 
 **Modules** | Pointer to [**HTTPModulesRequest**](HTTPModulesRequest.md) |  | [optional] 
-**Bucket** | **string** |  | 
-**Prefix** | Pointer to **string** |  | [optional] 
+**Bucket** | **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
+**Prefix** | Pointer to **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 **Region** | **string** | * &#x60;us-east-1&#x60; - us-east-1 * &#x60;us-east-2&#x60; - us-east-2 * &#x60;br-east-1&#x60; - br-east-1 * &#x60;br-east-2&#x60; - br-east-2 * &#x60;br-east-3&#x60; - br-east-3 | 
 
 ## Methods

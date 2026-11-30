@@ -21,7 +21,7 @@ var _ MappedNullable = &PatchedDeviceGroupRequest{}
 // PatchedDeviceGroupRequest struct for PatchedDeviceGroupRequest
 type PatchedDeviceGroupRequest struct {
 	Name *string `json:"name,omitempty"`
-	// Enter a valid regular expression pattern to identify user agents.
+	// Enter a valid regular expression pattern to identify user agents. Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	UserAgent *string `json:"user_agent,omitempty"`
 }
 

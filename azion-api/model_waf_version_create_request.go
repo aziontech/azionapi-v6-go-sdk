@@ -20,6 +20,7 @@ var _ MappedNullable = &WAFVersionCreateRequest{}
 
 // WAFVersionCreateRequest A new version cloned from source_version, or from the latest ready version when it is omitted. Resource fields sent alongside are applied to the clone.
 type WAFVersionCreateRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	EngineSettings *WAFEngineSettingsFieldRequest `json:"engine_settings,omitempty"`
 	// ID of the version to clone from. If omitted, clones latest ready.

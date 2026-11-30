@@ -20,7 +20,7 @@ var _ MappedNullable = &PatchedAddressRequest{}
 
 // PatchedAddressRequest struct for PatchedAddressRequest
 type PatchedAddressRequest struct {
-	// IPv4/IPv6 address or CNAME to resolve
+	// IPv4/IPv6 address or CNAME to resolve. Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Address *string `json:"address,omitempty"`
 	// Port number for HTTP connections
 	HttpPort *int32 `json:"http_port,omitempty"`

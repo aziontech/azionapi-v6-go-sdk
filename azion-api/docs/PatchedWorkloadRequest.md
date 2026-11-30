@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] 
+**Name** | Pointer to **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 **Infrastructure** | Pointer to **int32** | * &#x60;1&#x60; - Production Infrastructure (All Locations) * &#x60;2&#x60; - Staging Infrastructure | [optional] 
 **Tls** | Pointer to [**PatchedTLSWorkloadRequest**](PatchedTLSWorkloadRequest.md) |  | [optional] 
 **Protocols** | Pointer to [**PatchedProtocolsRequest**](PatchedProtocolsRequest.md) |  | [optional] 

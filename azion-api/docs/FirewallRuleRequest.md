@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** |  | 
+**Name** | **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
 **Criteria** | [**[][]FirewallCriterionFieldRequest**]([]FirewallCriterionFieldRequest.md) |  | 
 **Behaviors** | [**[]FirewallBehaviorRequest**](FirewallBehaviorRequest.md) |  | 
-**Description** | Pointer to **string** |  | [optional] 
+**Description** | Pointer to **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 
 ## Methods
 
