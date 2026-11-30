@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**UserAgent** | **string** | Enter a valid regular expression pattern to identify user agents. | 
+**UserAgent** | **string** | Enter a valid regular expression pattern to identify user agents. Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
 
 ## Methods
 

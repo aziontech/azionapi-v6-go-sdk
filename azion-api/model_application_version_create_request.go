@@ -20,6 +20,7 @@ var _ MappedNullable = &ApplicationVersionCreateRequest{}
 
 // ApplicationVersionCreateRequest A new version cloned from source_version, or from the latest ready version when it is omitted. Resource fields sent alongside are applied to the clone.
 type ApplicationVersionCreateRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	Modules *ApplicationModulesRequest `json:"modules,omitempty"`
 	Debug *bool `json:"debug,omitempty"`

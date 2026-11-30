@@ -282,12 +282,6 @@ func (a *DeploymentsAPIService) DeleteDeploymentExecute(r ApiDeleteDeploymentReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -432,8 +426,8 @@ type ApiListDeploymentsRequest struct {
 	createdAtLte *time.Time
 	deploymentPolicy *string
 	fields *string
-	id *[]string
-	idIn *[]string
+	id *[]int64
+	idIn *[]int64
 	lastModifiedGte *time.Time
 	lastModifiedLte *time.Time
 	name *string
@@ -475,13 +469,13 @@ func (r ApiListDeploymentsRequest) Fields(fields string) ApiListDeploymentsReque
 }
 
 // Filter by id (accepts comma-separated values).
-func (r ApiListDeploymentsRequest) Id(id []string) ApiListDeploymentsRequest {
+func (r ApiListDeploymentsRequest) Id(id []int64) ApiListDeploymentsRequest {
 	r.id = &id
 	return r
 }
 
 // Filter by id (accepts comma-separated values).
-func (r ApiListDeploymentsRequest) IdIn(idIn []string) ApiListDeploymentsRequest {
+func (r ApiListDeploymentsRequest) IdIn(idIn []int64) ApiListDeploymentsRequest {
 	r.idIn = &idIn
 	return r
 }
@@ -817,12 +811,6 @@ func (a *DeploymentsAPIService) PartialUpdateDeploymentExecute(r ApiPartialUpdat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -1047,12 +1035,6 @@ func (a *DeploymentsAPIService) RetrieveDeploymentExecute(r ApiRetrieveDeploymen
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	if r.fields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
@@ -1244,12 +1226,6 @@ func (a *DeploymentsAPIService) UpdateDeploymentExecute(r ApiUpdateDeploymentReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if r.deploymentRequest == nil {
 		return localVarReturnValue, nil, reportError("deploymentRequest is required and must be specified")
 	}

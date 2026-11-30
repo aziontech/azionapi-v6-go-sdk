@@ -22,7 +22,7 @@ var _ MappedNullable = &PromoteReleaseRequest{}
 
 // PromoteReleaseRequest struct for PromoteReleaseRequest
 type PromoteReleaseRequest struct {
-	TargetDeploymentId string `json:"target_deployment_id"`
+	TargetDeploymentId int64 `json:"target_deployment_id"`
 }
 
 type _PromoteReleaseRequest PromoteReleaseRequest
@@ -31,7 +31,7 @@ type _PromoteReleaseRequest PromoteReleaseRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPromoteReleaseRequest(targetDeploymentId string) *PromoteReleaseRequest {
+func NewPromoteReleaseRequest(targetDeploymentId int64) *PromoteReleaseRequest {
 	this := PromoteReleaseRequest{}
 	this.TargetDeploymentId = targetDeploymentId
 	return &this
@@ -46,9 +46,9 @@ func NewPromoteReleaseRequestWithDefaults() *PromoteReleaseRequest {
 }
 
 // GetTargetDeploymentId returns the TargetDeploymentId field value
-func (o *PromoteReleaseRequest) GetTargetDeploymentId() string {
+func (o *PromoteReleaseRequest) GetTargetDeploymentId() int64 {
 	if o == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *PromoteReleaseRequest) GetTargetDeploymentId() string {
 
 // GetTargetDeploymentIdOk returns a tuple with the TargetDeploymentId field value
 // and a boolean to check if the value has been set.
-func (o *PromoteReleaseRequest) GetTargetDeploymentIdOk() (*string, bool) {
+func (o *PromoteReleaseRequest) GetTargetDeploymentIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *PromoteReleaseRequest) GetTargetDeploymentIdOk() (*string, bool) {
 }
 
 // SetTargetDeploymentId sets field value
-func (o *PromoteReleaseRequest) SetTargetDeploymentId(v string) {
+func (o *PromoteReleaseRequest) SetTargetDeploymentId(v int64) {
 	o.TargetDeploymentId = v
 }
 

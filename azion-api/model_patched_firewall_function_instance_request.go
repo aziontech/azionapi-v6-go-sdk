@@ -20,6 +20,7 @@ var _ MappedNullable = &PatchedFirewallFunctionInstanceRequest{}
 
 // PatchedFirewallFunctionInstanceRequest Serializer for Firewall Function Instances
 type PatchedFirewallFunctionInstanceRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	Args interface{} `json:"args,omitempty"`
 	AzionForm *FunctionsAzionForm `json:"azion_form,omitempty"`

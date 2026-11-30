@@ -20,6 +20,7 @@ var _ MappedNullable = &PatchedWAFRequest{}
 
 // PatchedWAFRequest struct for PatchedWAFRequest
 type PatchedWAFRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	EngineSettings *PatchedWAFEngineSettingsFieldRequest `json:"engine_settings,omitempty"`
 }

@@ -22,8 +22,8 @@ var _ MappedNullable = &PatchedWorkloadBindingRequest{}
 
 // PatchedWorkloadBindingRequest A deployment bound to an environment, with the domains it answers on.
 type PatchedWorkloadBindingRequest struct {
-	EnvironmentId string `json:"environment_id"`
-	DeploymentId string `json:"deployment_id"`
+	EnvironmentId int64 `json:"environment_id"`
+	DeploymentId int64 `json:"deployment_id"`
 	Domains []PatchedWorkloadBindingRequestDomainsInner `json:"domains,omitempty"`
 }
 
@@ -33,7 +33,7 @@ type _PatchedWorkloadBindingRequest PatchedWorkloadBindingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPatchedWorkloadBindingRequest(environmentId string, deploymentId string) *PatchedWorkloadBindingRequest {
+func NewPatchedWorkloadBindingRequest(environmentId int64, deploymentId int64) *PatchedWorkloadBindingRequest {
 	this := PatchedWorkloadBindingRequest{}
 	this.EnvironmentId = environmentId
 	this.DeploymentId = deploymentId
@@ -49,9 +49,9 @@ func NewPatchedWorkloadBindingRequestWithDefaults() *PatchedWorkloadBindingReque
 }
 
 // GetEnvironmentId returns the EnvironmentId field value
-func (o *PatchedWorkloadBindingRequest) GetEnvironmentId() string {
+func (o *PatchedWorkloadBindingRequest) GetEnvironmentId() int64 {
 	if o == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *PatchedWorkloadBindingRequest) GetEnvironmentId() string {
 
 // GetEnvironmentIdOk returns a tuple with the EnvironmentId field value
 // and a boolean to check if the value has been set.
-func (o *PatchedWorkloadBindingRequest) GetEnvironmentIdOk() (*string, bool) {
+func (o *PatchedWorkloadBindingRequest) GetEnvironmentIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *PatchedWorkloadBindingRequest) GetEnvironmentIdOk() (*string, bool) {
 }
 
 // SetEnvironmentId sets field value
-func (o *PatchedWorkloadBindingRequest) SetEnvironmentId(v string) {
+func (o *PatchedWorkloadBindingRequest) SetEnvironmentId(v int64) {
 	o.EnvironmentId = v
 }
 
 // GetDeploymentId returns the DeploymentId field value
-func (o *PatchedWorkloadBindingRequest) GetDeploymentId() string {
+func (o *PatchedWorkloadBindingRequest) GetDeploymentId() int64 {
 	if o == nil {
-		var ret string
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *PatchedWorkloadBindingRequest) GetDeploymentId() string {
 
 // GetDeploymentIdOk returns a tuple with the DeploymentId field value
 // and a boolean to check if the value has been set.
-func (o *PatchedWorkloadBindingRequest) GetDeploymentIdOk() (*string, bool) {
+func (o *PatchedWorkloadBindingRequest) GetDeploymentIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *PatchedWorkloadBindingRequest) GetDeploymentIdOk() (*string, bool) {
 }
 
 // SetDeploymentId sets field value
-func (o *PatchedWorkloadBindingRequest) SetDeploymentId(v string) {
+func (o *PatchedWorkloadBindingRequest) SetDeploymentId(v int64) {
 	o.DeploymentId = v
 }
 

@@ -23,7 +23,7 @@ var _ MappedNullable = &DeviceGroupRequest{}
 // DeviceGroupRequest struct for DeviceGroupRequest
 type DeviceGroupRequest struct {
 	Name string `json:"name"`
-	// Enter a valid regular expression pattern to identify user agents.
+	// Enter a valid regular expression pattern to identify user agents. Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	UserAgent string `json:"user_agent"`
 }
 

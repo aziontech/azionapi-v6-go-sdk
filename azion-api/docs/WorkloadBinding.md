@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EnvironmentId** | **string** |  | 
-**DeploymentId** | **string** |  | 
+**EnvironmentId** | **int64** |  | 
+**DeploymentId** | **int64** |  | 
 **Domains** | Pointer to [**[]PatchedWorkloadBindingRequestDomainsInner**](PatchedWorkloadBindingRequestDomainsInner.md) |  | [optional] 
 
 ## Methods
 
 ### NewWorkloadBinding
 
-`func NewWorkloadBinding(environmentId string, deploymentId string, ) *WorkloadBinding`
+`func NewWorkloadBinding(environmentId int64, deploymentId int64, ) *WorkloadBinding`
 
 NewWorkloadBinding instantiates a new WorkloadBinding object
 This constructor will assign default values to properties that have it defined,
@@ -29,40 +29,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetEnvironmentId
 
-`func (o *WorkloadBinding) GetEnvironmentId() string`
+`func (o *WorkloadBinding) GetEnvironmentId() int64`
 
 GetEnvironmentId returns the EnvironmentId field if non-nil, zero value otherwise.
 
 ### GetEnvironmentIdOk
 
-`func (o *WorkloadBinding) GetEnvironmentIdOk() (*string, bool)`
+`func (o *WorkloadBinding) GetEnvironmentIdOk() (*int64, bool)`
 
 GetEnvironmentIdOk returns a tuple with the EnvironmentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnvironmentId
 
-`func (o *WorkloadBinding) SetEnvironmentId(v string)`
+`func (o *WorkloadBinding) SetEnvironmentId(v int64)`
 
 SetEnvironmentId sets EnvironmentId field to given value.
 
 
 ### GetDeploymentId
 
-`func (o *WorkloadBinding) GetDeploymentId() string`
+`func (o *WorkloadBinding) GetDeploymentId() int64`
 
 GetDeploymentId returns the DeploymentId field if non-nil, zero value otherwise.
 
 ### GetDeploymentIdOk
 
-`func (o *WorkloadBinding) GetDeploymentIdOk() (*string, bool)`
+`func (o *WorkloadBinding) GetDeploymentIdOk() (*int64, bool)`
 
 GetDeploymentIdOk returns a tuple with the DeploymentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeploymentId
 
-`func (o *WorkloadBinding) SetDeploymentId(v string)`
+`func (o *WorkloadBinding) SetDeploymentId(v int64)`
 
 SetDeploymentId sets DeploymentId field to given value.
 

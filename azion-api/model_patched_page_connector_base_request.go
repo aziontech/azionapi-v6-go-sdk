@@ -20,6 +20,7 @@ var _ MappedNullable = &PatchedPageConnectorBaseRequest{}
 
 // PatchedPageConnectorBaseRequest struct for PatchedPageConnectorBaseRequest
 type PatchedPageConnectorBaseRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Type *string `json:"type,omitempty"`
 	Attributes *PatchedPageConnectorAttributesRequest `json:"attributes,omitempty"`
 }

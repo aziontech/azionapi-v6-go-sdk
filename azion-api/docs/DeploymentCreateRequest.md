@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Description** | Pointer to **NullableString** |  | [optional] 
-**BindingPolicy** | **string** | * &#x60;STRICT&#x60; - STRICT * &#x60;FLEXIBLE&#x60; - FLEXIBLE | 
+**BindingPolicy** | **string** | A deployment with deployment_policy latest always stores STRICT, whatever value is sent.  * &#x60;STRICT&#x60; - STRICT * &#x60;FLEXIBLE&#x60; - FLEXIBLE | 
 **DeploymentPolicy** | Pointer to **string** | * &#x60;single_version&#x60; - single_version * &#x60;versioned_urls&#x60; - versioned_urls * &#x60;latest&#x60; - latest | [optional] 
-**StrategyDefaults** | Pointer to [**DeploymentStrategyDefaults**](DeploymentStrategyDefaults.md) |  | [optional] 
+**StrategyDefaults** | Pointer to [**DeploymentCreateRequestStrategyDefaults**](DeploymentCreateRequestStrategyDefaults.md) |  | [optional] 
 
 ## Methods
 
@@ -131,20 +131,20 @@ HasDeploymentPolicy returns a boolean if a field has been set.
 
 ### GetStrategyDefaults
 
-`func (o *DeploymentCreateRequest) GetStrategyDefaults() DeploymentStrategyDefaults`
+`func (o *DeploymentCreateRequest) GetStrategyDefaults() DeploymentCreateRequestStrategyDefaults`
 
 GetStrategyDefaults returns the StrategyDefaults field if non-nil, zero value otherwise.
 
 ### GetStrategyDefaultsOk
 
-`func (o *DeploymentCreateRequest) GetStrategyDefaultsOk() (*DeploymentStrategyDefaults, bool)`
+`func (o *DeploymentCreateRequest) GetStrategyDefaultsOk() (*DeploymentCreateRequestStrategyDefaults, bool)`
 
 GetStrategyDefaultsOk returns a tuple with the StrategyDefaults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStrategyDefaults
 
-`func (o *DeploymentCreateRequest) SetStrategyDefaults(v DeploymentStrategyDefaults)`
+`func (o *DeploymentCreateRequest) SetStrategyDefaults(v DeploymentCreateRequestStrategyDefaults)`
 
 SetStrategyDefaults sets StrategyDefaults field to given value.
 

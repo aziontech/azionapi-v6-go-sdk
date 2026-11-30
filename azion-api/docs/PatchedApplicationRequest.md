@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] 
+**Name** | Pointer to **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 **Modules** | Pointer to [**PatchedApplicationModulesRequest**](PatchedApplicationModulesRequest.md) |  | [optional] 
 **Debug** | Pointer to **bool** |  | [optional] 
 

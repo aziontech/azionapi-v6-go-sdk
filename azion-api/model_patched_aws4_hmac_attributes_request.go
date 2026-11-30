@@ -20,9 +20,13 @@ var _ MappedNullable = &PatchedAWS4HMACAttributesRequest{}
 
 // PatchedAWS4HMACAttributesRequest struct for PatchedAWS4HMACAttributesRequest
 type PatchedAWS4HMACAttributesRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Region *string `json:"region,omitempty"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Service *string `json:"service,omitempty"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	AccessKey *string `json:"access_key,omitempty"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	SecretKey *string `json:"secret_key,omitempty"`
 }
 

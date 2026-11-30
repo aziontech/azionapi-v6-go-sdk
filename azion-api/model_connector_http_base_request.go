@@ -22,6 +22,7 @@ var _ MappedNullable = &ConnectorHTTPBaseRequest{}
 
 // ConnectorHTTPBaseRequest struct for ConnectorHTTPBaseRequest
 type ConnectorHTTPBaseRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name string `json:"name"`
 	Type string `json:"type"`
 	Attributes ConnectorHTTPAttributesRequest `json:"attributes"`

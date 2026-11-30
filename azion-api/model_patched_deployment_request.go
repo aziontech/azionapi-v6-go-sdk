@@ -22,11 +22,11 @@ var _ MappedNullable = &PatchedDeploymentRequest{}
 type PatchedDeploymentRequest struct {
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
-	// * `STRICT` - STRICT * `FLEXIBLE` - FLEXIBLE
+	// A deployment with deployment_policy latest always stores STRICT, whatever value is sent.  * `STRICT` - STRICT * `FLEXIBLE` - FLEXIBLE
 	BindingPolicy *string `json:"binding_policy,omitempty"`
 	// * `single_version` - single_version * `versioned_urls` - versioned_urls * `latest` - latest
 	DeploymentPolicy *string `json:"deployment_policy,omitempty"`
-	StrategyDefaults *DeploymentStrategyDefaults `json:"strategy_defaults,omitempty"`
+	StrategyDefaults *DeploymentCreateRequestStrategyDefaults `json:"strategy_defaults,omitempty"`
 }
 
 // NewPatchedDeploymentRequest instantiates a new PatchedDeploymentRequest object
@@ -185,9 +185,9 @@ func (o *PatchedDeploymentRequest) SetDeploymentPolicy(v string) {
 }
 
 // GetStrategyDefaults returns the StrategyDefaults field value if set, zero value otherwise.
-func (o *PatchedDeploymentRequest) GetStrategyDefaults() DeploymentStrategyDefaults {
+func (o *PatchedDeploymentRequest) GetStrategyDefaults() DeploymentCreateRequestStrategyDefaults {
 	if o == nil || IsNil(o.StrategyDefaults) {
-		var ret DeploymentStrategyDefaults
+		var ret DeploymentCreateRequestStrategyDefaults
 		return ret
 	}
 	return *o.StrategyDefaults
@@ -195,7 +195,7 @@ func (o *PatchedDeploymentRequest) GetStrategyDefaults() DeploymentStrategyDefau
 
 // GetStrategyDefaultsOk returns a tuple with the StrategyDefaults field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PatchedDeploymentRequest) GetStrategyDefaultsOk() (*DeploymentStrategyDefaults, bool) {
+func (o *PatchedDeploymentRequest) GetStrategyDefaultsOk() (*DeploymentCreateRequestStrategyDefaults, bool) {
 	if o == nil || IsNil(o.StrategyDefaults) {
 		return nil, false
 	}
@@ -211,8 +211,8 @@ func (o *PatchedDeploymentRequest) HasStrategyDefaults() bool {
 	return false
 }
 
-// SetStrategyDefaults gets a reference to the given DeploymentStrategyDefaults and assigns it to the StrategyDefaults field.
-func (o *PatchedDeploymentRequest) SetStrategyDefaults(v DeploymentStrategyDefaults) {
+// SetStrategyDefaults gets a reference to the given DeploymentCreateRequestStrategyDefaults and assigns it to the StrategyDefaults field.
+func (o *PatchedDeploymentRequest) SetStrategyDefaults(v DeploymentCreateRequestStrategyDefaults) {
 	o.StrategyDefaults = &v
 }
 

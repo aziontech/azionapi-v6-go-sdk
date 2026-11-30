@@ -20,9 +20,11 @@ var _ MappedNullable = &PatchedFirewallRuleRequest{}
 
 // PatchedFirewallRuleRequest struct for PatchedFirewallRuleRequest
 type PatchedFirewallRuleRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	Criteria [][]FirewallCriterionFieldRequest `json:"criteria,omitempty"`
 	Behaviors []FirewallBehaviorRequest `json:"behaviors,omitempty"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Description *string `json:"description,omitempty"`
 }
 

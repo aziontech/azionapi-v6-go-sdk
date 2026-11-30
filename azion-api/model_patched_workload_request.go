@@ -20,6 +20,7 @@ var _ MappedNullable = &PatchedWorkloadRequest{}
 
 // PatchedWorkloadRequest struct for PatchedWorkloadRequest
 type PatchedWorkloadRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	// * `1` - Production Infrastructure (All Locations) * `2` - Staging Infrastructure
 	Infrastructure *int32 `json:"infrastructure,omitempty"`

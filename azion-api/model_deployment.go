@@ -21,7 +21,7 @@ var _ MappedNullable = &Deployment{}
 
 // Deployment struct for Deployment
 type Deployment struct {
-	Id *string `json:"id,omitempty"`
+	Id *int64 `json:"id,omitempty"`
 	VersionId *string `json:"version_id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
@@ -58,9 +58,9 @@ func NewDeploymentWithDefaults() *Deployment {
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
-func (o *Deployment) GetId() string {
+func (o *Deployment) GetId() int64 {
 	if o == nil || IsNil(o.Id) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.Id
@@ -68,7 +68,7 @@ func (o *Deployment) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Deployment) GetIdOk() (*string, bool) {
+func (o *Deployment) GetIdOk() (*int64, bool) {
 	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
@@ -84,8 +84,8 @@ func (o *Deployment) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
-func (o *Deployment) SetId(v string) {
+// SetId gets a reference to the given int64 and assigns it to the Id field.
+func (o *Deployment) SetId(v int64) {
 	o.Id = &v
 }
 

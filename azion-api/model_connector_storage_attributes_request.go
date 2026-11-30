@@ -22,7 +22,9 @@ var _ MappedNullable = &ConnectorStorageAttributesRequest{}
 
 // ConnectorStorageAttributesRequest struct for ConnectorStorageAttributesRequest
 type ConnectorStorageAttributesRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Bucket string `json:"bucket"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Prefix *string `json:"prefix,omitempty"`
 }
 

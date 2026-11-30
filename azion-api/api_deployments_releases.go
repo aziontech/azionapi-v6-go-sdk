@@ -83,12 +83,6 @@ func (a *DeploymentsReleasesAPIService) ArchiveReleaseExecute(r ApiArchiveReleas
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -310,12 +304,6 @@ func (a *DeploymentsReleasesAPIService) BuildAndActivateReleaseExecute(r ApiBuil
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if r.buildAndActivateRequest == nil {
 		return localVarReturnValue, nil, reportError("buildAndActivateRequest is required and must be specified")
 	}
@@ -546,12 +534,6 @@ func (a *DeploymentsReleasesAPIService) BuildReleaseExecute(r ApiBuildReleaseReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -785,12 +767,6 @@ func (a *DeploymentsReleasesAPIService) CancelReleaseExecute(r ApiCancelReleaseR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -1012,12 +988,6 @@ func (a *DeploymentsReleasesAPIService) CreateReleaseExecute(r ApiCreateReleaseR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if r.releaseCreateRequest == nil {
 		return localVarReturnValue, nil, reportError("releaseCreateRequest is required and must be specified")
 	}
@@ -1240,12 +1210,6 @@ func (a *DeploymentsReleasesAPIService) DeleteReleaseExecute(r ApiDeleteReleaseR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -1391,7 +1355,7 @@ func (a *DeploymentsReleasesAPIService) DeleteReleaseExecute(r ApiDeleteReleaseR
 type ApiListAccountReleasesRequest struct {
 	ctx context.Context
 	ApiService *DeploymentsReleasesAPIService
-	deployment *[]string
+	deployment *[]int64
 	fields *string
 	lastModifiedGte *time.Time
 	lastModifiedLte *time.Time
@@ -1404,7 +1368,7 @@ type ApiListAccountReleasesRequest struct {
 }
 
 // Filter by Deployment id (accepts comma-separated values).
-func (r ApiListAccountReleasesRequest) Deployment(deployment []string) ApiListAccountReleasesRequest {
+func (r ApiListAccountReleasesRequest) Deployment(deployment []int64) ApiListAccountReleasesRequest {
 	r.deployment = &deployment
 	return r
 }
@@ -1767,12 +1731,6 @@ func (a *DeploymentsReleasesAPIService) ListReleasesExecute(r ApiListReleasesReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	if r.fields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
@@ -1994,12 +1952,6 @@ func (a *DeploymentsReleasesAPIService) PartialUpdateReleaseExecute(r ApiPartial
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -2233,12 +2185,6 @@ func (a *DeploymentsReleasesAPIService) PatchAndActivateReleaseExecute(r ApiPatc
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -2475,12 +2421,6 @@ func (a *DeploymentsReleasesAPIService) PromoteReleaseExecute(r ApiPromoteReleas
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -2718,12 +2658,6 @@ func (a *DeploymentsReleasesAPIService) RetrieveReleaseExecute(r ApiRetrieveRele
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}
@@ -2925,12 +2859,6 @@ func (a *DeploymentsReleasesAPIService) UpdateReleaseExecute(r ApiUpdateReleaseR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 	if strlen(r.releaseId) < 8 {
 		return localVarReturnValue, nil, reportError("releaseId must have at least 8 elements")
 	}

@@ -22,6 +22,7 @@ var _ MappedNullable = &PatchedConnectorStorageRequest{}
 
 // PatchedConnectorStorageRequest struct for PatchedConnectorStorageRequest
 type PatchedConnectorStorageRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	Type string `json:"type"`
 	Attributes *PatchedConnectorStorageAttributesRequest `json:"attributes,omitempty"`

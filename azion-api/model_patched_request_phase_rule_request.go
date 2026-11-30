@@ -20,9 +20,11 @@ var _ MappedNullable = &PatchedRequestPhaseRuleRequest{}
 
 // PatchedRequestPhaseRuleRequest struct for PatchedRequestPhaseRuleRequest
 type PatchedRequestPhaseRuleRequest struct {
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Name *string `json:"name,omitempty"`
 	Criteria [][]ApplicationCriterionFieldRequest `json:"criteria,omitempty"`
 	Behaviors []RequestPhaseBehaviorRequest `json:"behaviors,omitempty"`
+	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	Description *string `json:"description,omitempty"`
 }
 
