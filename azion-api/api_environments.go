@@ -282,12 +282,6 @@ func (a *EnvironmentsAPIService) DeleteEnvironmentExecute(r ApiDeleteEnvironment
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return nil, reportError("environmentId must have less than 26 elements")
-	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -431,8 +425,8 @@ type ApiListEnvironmentsRequest struct {
 	createdAtLte *time.Time
 	deploymentPolicy *string
 	fields *string
-	id *[]string
-	idIn *[]string
+	id *[]int64
+	idIn *[]int64
 	lastEditor *string
 	lastModifiedGte *time.Time
 	lastModifiedLte *time.Time
@@ -469,13 +463,13 @@ func (r ApiListEnvironmentsRequest) Fields(fields string) ApiListEnvironmentsReq
 }
 
 // Filter by id (accepts comma-separated values).
-func (r ApiListEnvironmentsRequest) Id(id []string) ApiListEnvironmentsRequest {
+func (r ApiListEnvironmentsRequest) Id(id []int64) ApiListEnvironmentsRequest {
 	r.id = &id
 	return r
 }
 
 // Filter by id (accepts comma-separated values).
-func (r ApiListEnvironmentsRequest) IdIn(idIn []string) ApiListEnvironmentsRequest {
+func (r ApiListEnvironmentsRequest) IdIn(idIn []int64) ApiListEnvironmentsRequest {
 	r.idIn = &idIn
 	return r
 }
@@ -817,12 +811,6 @@ func (a *EnvironmentsAPIService) PartialUpdateEnvironmentExecute(r ApiPartialUpd
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -1047,12 +1035,6 @@ func (a *EnvironmentsAPIService) RetrieveEnvironmentExecute(r ApiRetrieveEnviron
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 
 	if r.fields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
@@ -1244,12 +1226,6 @@ func (a *EnvironmentsAPIService) UpdateEnvironmentExecute(r ApiUpdateEnvironment
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.environmentId) < 8 {
-		return localVarReturnValue, nil, reportError("environmentId must have at least 8 elements")
-	}
-	if strlen(r.environmentId) > 26 {
-		return localVarReturnValue, nil, reportError("environmentId must have less than 26 elements")
-	}
 	if r.environmentRequest == nil {
 		return localVarReturnValue, nil, reportError("environmentRequest is required and must be specified")
 	}
