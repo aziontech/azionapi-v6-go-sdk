@@ -174,8 +174,8 @@ func main() {
 	createdAtLte := time.Now() // time.Time | Filter by creation date (less than or equal). (optional)
 	deploymentPolicy := "deploymentPolicy_example" // string | Filter by deployment policy. (optional)
 	fields := "fields_example" // string | Comma-separated list of field names to include in the response. (optional)
-	id := []string{"Inner_example"} // []string | Filter by id (accepts comma-separated values). (optional)
-	idIn := []string{"Inner_example"} // []string | Filter by id (accepts comma-separated values). (optional)
+	id := []int64{int64(123)} // []int64 | Filter by id (accepts comma-separated values). (optional)
+	idIn := []int64{int64(123)} // []int64 | Filter by id (accepts comma-separated values). (optional)
 	lastModifiedGte := time.Now() // time.Time | Filter by last modified date (greater than or equal). (optional)
 	lastModifiedLte := time.Now() // time.Time | Filter by last modified date (less than or equal). (optional)
 	name := "name_example" // string | Filter by name (case-insensitive, partial match). (optional)
@@ -213,8 +213,8 @@ Name | Type | Description  | Notes
  **createdAtLte** | **time.Time** | Filter by creation date (less than or equal). | 
  **deploymentPolicy** | **string** | Filter by deployment policy. | 
  **fields** | **string** | Comma-separated list of field names to include in the response. | 
- **id** | **[]string** | Filter by id (accepts comma-separated values). | 
- **idIn** | **[]string** | Filter by id (accepts comma-separated values). | 
+ **id** | **[]int64** | Filter by id (accepts comma-separated values). | 
+ **idIn** | **[]int64** | Filter by id (accepts comma-separated values). | 
  **lastModifiedGte** | **time.Time** | Filter by last modified date (greater than or equal). | 
  **lastModifiedLte** | **time.Time** | Filter by last modified date (less than or equal). | 
  **name** | **string** | Filter by name (case-insensitive, partial match). | 
@@ -408,7 +408,7 @@ import (
 
 func main() {
 	deploymentId := "deploymentId_example" // string | A unique value identifying the deployment.
-	deploymentRequest := *openapiclient.NewDeploymentRequest("Name_example", "Description_example", "BindingPolicy_example", *openapiclient.NewDeploymentStrategyDefaults()) // DeploymentRequest | 
+	deploymentRequest := *openapiclient.NewDeploymentRequest("Name_example", "Description_example", "BindingPolicy_example", *openapiclient.NewDeploymentCreateRequestStrategyDefaults()) // DeploymentRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

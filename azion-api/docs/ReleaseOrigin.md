@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | * &#x60;manual&#x60; - manual * &#x60;api&#x60; - api * &#x60;cli&#x60; - cli * &#x60;promotion&#x60; - promotion | 
-**SourceEnvironmentId** | **NullableString** |  | 
+**SourceEnvironmentId** | **NullableInt64** |  | 
 **SourceReleaseId** | **NullableString** |  | 
-**PromotedFrom** | **NullableString** |  | 
+**PromotedFrom** | **NullableInt64** |  | 
 
 ## Methods
 
 ### NewReleaseOrigin
 
-`func NewReleaseOrigin(type_ string, sourceEnvironmentId NullableString, sourceReleaseId NullableString, promotedFrom NullableString, ) *ReleaseOrigin`
+`func NewReleaseOrigin(type_ string, sourceEnvironmentId NullableInt64, sourceReleaseId NullableString, promotedFrom NullableInt64, ) *ReleaseOrigin`
 
 NewReleaseOrigin instantiates a new ReleaseOrigin object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetType sets Type field to given value.
 
 ### GetSourceEnvironmentId
 
-`func (o *ReleaseOrigin) GetSourceEnvironmentId() string`
+`func (o *ReleaseOrigin) GetSourceEnvironmentId() int64`
 
 GetSourceEnvironmentId returns the SourceEnvironmentId field if non-nil, zero value otherwise.
 
 ### GetSourceEnvironmentIdOk
 
-`func (o *ReleaseOrigin) GetSourceEnvironmentIdOk() (*string, bool)`
+`func (o *ReleaseOrigin) GetSourceEnvironmentIdOk() (*int64, bool)`
 
 GetSourceEnvironmentIdOk returns a tuple with the SourceEnvironmentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSourceEnvironmentId
 
-`func (o *ReleaseOrigin) SetSourceEnvironmentId(v string)`
+`func (o *ReleaseOrigin) SetSourceEnvironmentId(v int64)`
 
 SetSourceEnvironmentId sets SourceEnvironmentId field to given value.
 
@@ -110,20 +110,20 @@ SetSourceReleaseId sets SourceReleaseId field to given value.
 UnsetSourceReleaseId ensures that no value is present for SourceReleaseId, not even an explicit nil
 ### GetPromotedFrom
 
-`func (o *ReleaseOrigin) GetPromotedFrom() string`
+`func (o *ReleaseOrigin) GetPromotedFrom() int64`
 
 GetPromotedFrom returns the PromotedFrom field if non-nil, zero value otherwise.
 
 ### GetPromotedFromOk
 
-`func (o *ReleaseOrigin) GetPromotedFromOk() (*string, bool)`
+`func (o *ReleaseOrigin) GetPromotedFromOk() (*int64, bool)`
 
 GetPromotedFromOk returns a tuple with the PromotedFrom field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPromotedFrom
 
-`func (o *ReleaseOrigin) SetPromotedFrom(v string)`
+`func (o *ReleaseOrigin) SetPromotedFrom(v int64)`
 
 SetPromotedFrom sets PromotedFrom field to given value.
 

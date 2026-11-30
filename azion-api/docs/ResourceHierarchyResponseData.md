@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeploymentId** | **string** |  | 
+**DeploymentId** | **int64** |  | 
 **ActiveReleaseId** | **NullableString** |  | 
 **Resources** | [**ResourceHierarchyResponseDataResources**](ResourceHierarchyResponseDataResources.md) |  | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewResourceHierarchyResponseData
 
-`func NewResourceHierarchyResponseData(deploymentId string, activeReleaseId NullableString, resources ResourceHierarchyResponseDataResources, ) *ResourceHierarchyResponseData`
+`func NewResourceHierarchyResponseData(deploymentId int64, activeReleaseId NullableString, resources ResourceHierarchyResponseDataResources, ) *ResourceHierarchyResponseData`
 
 NewResourceHierarchyResponseData instantiates a new ResourceHierarchyResponseData object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeploymentId
 
-`func (o *ResourceHierarchyResponseData) GetDeploymentId() string`
+`func (o *ResourceHierarchyResponseData) GetDeploymentId() int64`
 
 GetDeploymentId returns the DeploymentId field if non-nil, zero value otherwise.
 
 ### GetDeploymentIdOk
 
-`func (o *ResourceHierarchyResponseData) GetDeploymentIdOk() (*string, bool)`
+`func (o *ResourceHierarchyResponseData) GetDeploymentIdOk() (*int64, bool)`
 
 GetDeploymentIdOk returns a tuple with the DeploymentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeploymentId
 
-`func (o *ResourceHierarchyResponseData) SetDeploymentId(v string)`
+`func (o *ResourceHierarchyResponseData) SetDeploymentId(v int64)`
 
 SetDeploymentId sets DeploymentId field to given value.
 

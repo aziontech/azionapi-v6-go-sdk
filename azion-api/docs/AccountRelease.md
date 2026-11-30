@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
-**DeploymentId** | Pointer to **string** |  | [optional] 
+**DeploymentId** | Pointer to **int64** |  | [optional] 
 **Resources** | Pointer to [**[]ReleaseResourcesInner**](ReleaseResourcesInner.md) |  | [optional] 
 **TrafficRole** | Pointer to **string** | * &#x60;ACTIVE&#x60; - ACTIVE * &#x60;CANDIDATE&#x60; - CANDIDATE * &#x60;VALID_URL&#x60; - VALID_URL * &#x60;INACTIVE&#x60; - INACTIVE | [optional] 
 **Origin** | Pointer to [**ReleaseOrigin**](ReleaseOrigin.md) |  | [optional] 
@@ -67,20 +67,20 @@ HasId returns a boolean if a field has been set.
 
 ### GetDeploymentId
 
-`func (o *AccountRelease) GetDeploymentId() string`
+`func (o *AccountRelease) GetDeploymentId() int64`
 
 GetDeploymentId returns the DeploymentId field if non-nil, zero value otherwise.
 
 ### GetDeploymentIdOk
 
-`func (o *AccountRelease) GetDeploymentIdOk() (*string, bool)`
+`func (o *AccountRelease) GetDeploymentIdOk() (*int64, bool)`
 
 GetDeploymentIdOk returns a tuple with the DeploymentId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeploymentId
 
-`func (o *AccountRelease) SetDeploymentId(v string)`
+`func (o *AccountRelease) SetDeploymentId(v int64)`
 
 SetDeploymentId sets DeploymentId field to given value.
 

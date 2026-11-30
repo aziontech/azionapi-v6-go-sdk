@@ -330,12 +330,6 @@ func (a *DeploymentsResourceUsageAPIService) RetrieveDeploymentResourceHierarchy
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.deploymentId) < 8 {
-		return localVarReturnValue, nil, reportError("deploymentId must have at least 8 elements")
-	}
-	if strlen(r.deploymentId) > 26 {
-		return localVarReturnValue, nil, reportError("deploymentId must have less than 26 elements")
-	}
 
 	if r.fields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")

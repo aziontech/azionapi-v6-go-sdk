@@ -482,7 +482,7 @@ import (
 )
 
 func main() {
-	deployment := []string{"Inner_example"} // []string | Filter by Deployment id (accepts comma-separated values). (optional)
+	deployment := []int64{int64(123)} // []int64 | Filter by Deployment id (accepts comma-separated values). (optional)
 	fields := "fields_example" // string | Comma-separated list of field names to include in the response. (optional)
 	lastModifiedGte := time.Now() // time.Time | Filter by last modified date (greater than or equal). (optional)
 	lastModifiedLte := time.Now() // time.Time | Filter by last modified date (less than or equal). (optional)
@@ -516,7 +516,7 @@ Other parameters are passed through a pointer to a apiListAccountReleasesRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **deployment** | **[]string** | Filter by Deployment id (accepts comma-separated values). | 
+ **deployment** | **[]int64** | Filter by Deployment id (accepts comma-separated values). | 
  **fields** | **string** | Comma-separated list of field names to include in the response. | 
  **lastModifiedGte** | **time.Time** | Filter by last modified date (greater than or equal). | 
  **lastModifiedLte** | **time.Time** | Filter by last modified date (less than or equal). | 
@@ -800,7 +800,7 @@ import (
 func main() {
 	deploymentId := "deploymentId_example" // string | A unique value identifying the deployment.
 	releaseId := "releaseId_example" // string | A unique value identifying the release.
-	promoteReleaseRequest := *openapiclient.NewPromoteReleaseRequest("TargetDeploymentId_example") // PromoteReleaseRequest | 
+	promoteReleaseRequest := *openapiclient.NewPromoteReleaseRequest(int64(123)) // PromoteReleaseRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -950,7 +950,7 @@ import (
 func main() {
 	deploymentId := "deploymentId_example" // string | A unique value identifying the deployment.
 	releaseId := "releaseId_example" // string | A unique value identifying the release.
-	releaseRequest := *openapiclient.NewReleaseRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", "VersionId_example")}, *openapiclient.NewReleaseOrigin("Type_example", "SourceEnvironmentId_example", "SourceReleaseId_example", "PromotedFrom_example")) // ReleaseRequest | 
+	releaseRequest := *openapiclient.NewReleaseRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", "VersionId_example")}, *openapiclient.NewReleaseOrigin("Type_example", NullableInt64(123), "SourceReleaseId_example", NullableInt64(123))) // ReleaseRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

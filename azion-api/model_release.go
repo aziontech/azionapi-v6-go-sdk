@@ -22,7 +22,7 @@ var _ MappedNullable = &Release{}
 // Release struct for Release
 type Release struct {
 	Id *string `json:"id,omitempty"`
-	DeploymentId *string `json:"deployment_id,omitempty"`
+	DeploymentId *int64 `json:"deployment_id,omitempty"`
 	Resources []ReleaseResourcesInner `json:"resources,omitempty"`
 	// * `ACTIVE` - ACTIVE * `CANDIDATE` - CANDIDATE * `VALID_URL` - VALID_URL * `INACTIVE` - INACTIVE
 	TrafficRole *string `json:"traffic_role,omitempty"`
@@ -90,9 +90,9 @@ func (o *Release) SetId(v string) {
 }
 
 // GetDeploymentId returns the DeploymentId field value if set, zero value otherwise.
-func (o *Release) GetDeploymentId() string {
+func (o *Release) GetDeploymentId() int64 {
 	if o == nil || IsNil(o.DeploymentId) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.DeploymentId
@@ -100,7 +100,7 @@ func (o *Release) GetDeploymentId() string {
 
 // GetDeploymentIdOk returns a tuple with the DeploymentId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Release) GetDeploymentIdOk() (*string, bool) {
+func (o *Release) GetDeploymentIdOk() (*int64, bool) {
 	if o == nil || IsNil(o.DeploymentId) {
 		return nil, false
 	}
@@ -116,8 +116,8 @@ func (o *Release) HasDeploymentId() bool {
 	return false
 }
 
-// SetDeploymentId gets a reference to the given string and assigns it to the DeploymentId field.
-func (o *Release) SetDeploymentId(v string) {
+// SetDeploymentId gets a reference to the given int64 and assigns it to the DeploymentId field.
+func (o *Release) SetDeploymentId(v int64) {
 	o.DeploymentId = &v
 }
 

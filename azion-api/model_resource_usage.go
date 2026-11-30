@@ -20,7 +20,7 @@ var _ MappedNullable = &ResourceUsage{}
 
 // ResourceUsage struct for ResourceUsage
 type ResourceUsage struct {
-	DeploymentId *string `json:"deployment_id,omitempty"`
+	DeploymentId *int64 `json:"deployment_id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	// * `draft` - draft * `queued` - queued * `building` - building * `ready` - ready * `error` - error * `canceled` - canceled * `archiving` - archiving * `archived` - archived * `deleting` - deleting * `deleted` - deleted
 	VersionState *string `json:"version_state,omitempty"`
@@ -47,9 +47,9 @@ func NewResourceUsageWithDefaults() *ResourceUsage {
 }
 
 // GetDeploymentId returns the DeploymentId field value if set, zero value otherwise.
-func (o *ResourceUsage) GetDeploymentId() string {
+func (o *ResourceUsage) GetDeploymentId() int64 {
 	if o == nil || IsNil(o.DeploymentId) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.DeploymentId
@@ -57,7 +57,7 @@ func (o *ResourceUsage) GetDeploymentId() string {
 
 // GetDeploymentIdOk returns a tuple with the DeploymentId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ResourceUsage) GetDeploymentIdOk() (*string, bool) {
+func (o *ResourceUsage) GetDeploymentIdOk() (*int64, bool) {
 	if o == nil || IsNil(o.DeploymentId) {
 		return nil, false
 	}
@@ -73,8 +73,8 @@ func (o *ResourceUsage) HasDeploymentId() bool {
 	return false
 }
 
-// SetDeploymentId gets a reference to the given string and assigns it to the DeploymentId field.
-func (o *ResourceUsage) SetDeploymentId(v string) {
+// SetDeploymentId gets a reference to the given int64 and assigns it to the DeploymentId field.
+func (o *ResourceUsage) SetDeploymentId(v int64) {
 	o.DeploymentId = &v
 }
 

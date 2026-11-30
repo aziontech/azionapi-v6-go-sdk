@@ -571,6 +571,7 @@ Class | Method | HTTP request | Description
  - [DependencyEntryRequest](docs/DependencyEntryRequest.md)
  - [Deployment](docs/Deployment.md)
  - [DeploymentCreateRequest](docs/DeploymentCreateRequest.md)
+ - [DeploymentCreateRequestStrategyDefaults](docs/DeploymentCreateRequestStrategyDefaults.md)
  - [DeploymentRequest](docs/DeploymentRequest.md)
  - [DeploymentResponse](docs/DeploymentResponse.md)
  - [DeploymentRetrieveResponse](docs/DeploymentRetrieveResponse.md)

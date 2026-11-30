@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
-**BindingPolicy** | Pointer to **string** | * &#x60;STRICT&#x60; - STRICT * &#x60;FLEXIBLE&#x60; - FLEXIBLE | [optional] 
+**BindingPolicy** | Pointer to **string** | A deployment with deployment_policy latest always stores STRICT, whatever value is sent.  * &#x60;STRICT&#x60; - STRICT * &#x60;FLEXIBLE&#x60; - FLEXIBLE | [optional] 
 **DeploymentPolicy** | Pointer to **string** | * &#x60;single_version&#x60; - single_version * &#x60;versioned_urls&#x60; - versioned_urls * &#x60;latest&#x60; - latest | [optional] 
-**StrategyDefaults** | Pointer to [**DeploymentStrategyDefaults**](DeploymentStrategyDefaults.md) |  | [optional] 
+**StrategyDefaults** | Pointer to [**DeploymentCreateRequestStrategyDefaults**](DeploymentCreateRequestStrategyDefaults.md) |  | [optional] 
 
 ## Methods
 
@@ -141,20 +141,20 @@ HasDeploymentPolicy returns a boolean if a field has been set.
 
 ### GetStrategyDefaults
 
-`func (o *PatchedDeploymentRequest) GetStrategyDefaults() DeploymentStrategyDefaults`
+`func (o *PatchedDeploymentRequest) GetStrategyDefaults() DeploymentCreateRequestStrategyDefaults`
 
 GetStrategyDefaults returns the StrategyDefaults field if non-nil, zero value otherwise.
 
 ### GetStrategyDefaultsOk
 
-`func (o *PatchedDeploymentRequest) GetStrategyDefaultsOk() (*DeploymentStrategyDefaults, bool)`
+`func (o *PatchedDeploymentRequest) GetStrategyDefaultsOk() (*DeploymentCreateRequestStrategyDefaults, bool)`
 
 GetStrategyDefaultsOk returns a tuple with the StrategyDefaults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStrategyDefaults
 
-`func (o *PatchedDeploymentRequest) SetStrategyDefaults(v DeploymentStrategyDefaults)`
+`func (o *PatchedDeploymentRequest) SetStrategyDefaults(v DeploymentCreateRequestStrategyDefaults)`
 
 SetStrategyDefaults sets StrategyDefaults field to given value.
 
