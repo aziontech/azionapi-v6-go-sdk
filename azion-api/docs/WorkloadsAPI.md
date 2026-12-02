@@ -218,7 +218,7 @@ Name | Type | Description  | Notes
 
 ## ListWorkloads
 
-> PaginatedWorkloadList ListWorkloads(ctx).DigitalCertificateId(digitalCertificateId).Fields(fields).Id(id).Infrastructure(infrastructure).LastEditor(lastEditor).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).MtlsTrustedCaCertificateId(mtlsTrustedCaCertificateId).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).Search(search).WorkloadDomain(workloadDomain).Execute()
+> PaginatedWorkloadList ListWorkloads(ctx).DeploymentId(deploymentId).DigitalCertificateId(digitalCertificateId).Fields(fields).Id(id).Infrastructure(infrastructure).LastEditor(lastEditor).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).MtlsTrustedCaCertificateId(mtlsTrustedCaCertificateId).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).Search(search).WorkloadDomain(workloadDomain).Execute()
 
 List Workloads
 
@@ -238,6 +238,7 @@ import (
 )
 
 func main() {
+	deploymentId := []int64{int64(123)} // []int64 | Filter by the deployment of any binding shown in `bindings[].deployment_id` (accepts comma-separated values). (optional)
 	digitalCertificateId := []int64{int64(123)} // []int64 | Filter by the certificate of any domain shown in `bindings[].domains[].certificate` (accepts comma-separated values). (optional)
 	fields := "fields_example" // string | Comma-separated list of field names to include in the response. (optional)
 	id := []int64{int64(123)} // []int64 | Filter by id (accepts comma-separated values). (optional)
@@ -255,7 +256,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WorkloadsAPI.ListWorkloads(context.Background()).DigitalCertificateId(digitalCertificateId).Fields(fields).Id(id).Infrastructure(infrastructure).LastEditor(lastEditor).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).MtlsTrustedCaCertificateId(mtlsTrustedCaCertificateId).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).Search(search).WorkloadDomain(workloadDomain).Execute()
+	resp, r, err := apiClient.WorkloadsAPI.ListWorkloads(context.Background()).DeploymentId(deploymentId).DigitalCertificateId(digitalCertificateId).Fields(fields).Id(id).Infrastructure(infrastructure).LastEditor(lastEditor).LastModifiedGte(lastModifiedGte).LastModifiedLte(lastModifiedLte).MtlsTrustedCaCertificateId(mtlsTrustedCaCertificateId).Name(name).Ordering(ordering).Page(page).PageSize(pageSize).Search(search).WorkloadDomain(workloadDomain).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WorkloadsAPI.ListWorkloads``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -276,6 +277,7 @@ Other parameters are passed through a pointer to a apiListWorkloadsRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **deploymentId** | **[]int64** | Filter by the deployment of any binding shown in &#x60;bindings[].deployment_id&#x60; (accepts comma-separated values). | 
  **digitalCertificateId** | **[]int64** | Filter by the certificate of any domain shown in &#x60;bindings[].domains[].certificate&#x60; (accepts comma-separated values). | 
  **fields** | **string** | Comma-separated list of field names to include in the response. | 
  **id** | **[]int64** | Filter by id (accepts comma-separated values). | 

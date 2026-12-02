@@ -667,6 +667,7 @@ func (a *WorkloadsAPIService) DeleteWorkloadExecute(r ApiDeleteWorkloadRequest) 
 type ApiListWorkloadsRequest struct {
 	ctx context.Context
 	ApiService *WorkloadsAPIService
+	deploymentId *[]int64
 	digitalCertificateId *[]int64
 	fields *string
 	id *[]int64
@@ -681,6 +682,12 @@ type ApiListWorkloadsRequest struct {
 	pageSize *int32
 	search *string
 	workloadDomain *string
+}
+
+// Filter by the deployment of any binding shown in &#x60;bindings[].deployment_id&#x60; (accepts comma-separated values).
+func (r ApiListWorkloadsRequest) DeploymentId(deploymentId []int64) ApiListWorkloadsRequest {
+	r.deploymentId = &deploymentId
+	return r
 }
 
 // Filter by the certificate of any domain shown in &#x60;bindings[].domains[].certificate&#x60; (accepts comma-separated values).
@@ -807,6 +814,9 @@ func (a *WorkloadsAPIService) ListWorkloadsExecute(r ApiListWorkloadsRequest) (*
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.deploymentId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "deployment_id", r.deploymentId, "form", "csv")
+	}
 	if r.digitalCertificateId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "digital_certificate_id", r.digitalCertificateId, "form", "csv")
 	}

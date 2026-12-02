@@ -339,7 +339,7 @@ import (
 
 func main() {
 	deploymentId := "deploymentId_example" // string | A unique value identifying the deployment.
-	releaseCreateRequest := *openapiclient.NewReleaseCreateRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", "VersionId_example")}) // ReleaseCreateRequest | 
+	releaseCreateRequest := *openapiclient.NewReleaseCreateRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", *openapiclient.NewReleaseCreateRequestResourcesInnerVersionId())}) // ReleaseCreateRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -950,7 +950,7 @@ import (
 func main() {
 	deploymentId := "deploymentId_example" // string | A unique value identifying the deployment.
 	releaseId := "releaseId_example" // string | A unique value identifying the release.
-	releaseRequest := *openapiclient.NewReleaseRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", "VersionId_example")}, *openapiclient.NewReleaseOrigin("Type_example", NullableInt64(123), "SourceReleaseId_example", NullableInt64(123))) // ReleaseRequest | 
+	releaseRequest := *openapiclient.NewReleaseRequest([]openapiclient.ReleaseCreateRequestResourcesInner{*openapiclient.NewReleaseCreateRequestResourcesInner(int64(123), "ResourceType_example", *openapiclient.NewReleaseCreateRequestResourcesInnerVersionId())}, *openapiclient.NewReleaseOrigin("Type_example", NullableInt64(123), "SourceReleaseId_example", NullableInt64(123))) // ReleaseRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

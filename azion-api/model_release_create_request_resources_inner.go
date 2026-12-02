@@ -24,7 +24,7 @@ var _ MappedNullable = &ReleaseCreateRequestResourcesInner{}
 type ReleaseCreateRequestResourcesInner struct {
 	ResourceId int64 `json:"resource_id"`
 	ResourceType string `json:"resource_type"`
-	VersionId string `json:"version_id"`
+	VersionId ReleaseCreateRequestResourcesInnerVersionId `json:"version_id"`
 }
 
 type _ReleaseCreateRequestResourcesInner ReleaseCreateRequestResourcesInner
@@ -33,7 +33,7 @@ type _ReleaseCreateRequestResourcesInner ReleaseCreateRequestResourcesInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReleaseCreateRequestResourcesInner(resourceId int64, resourceType string, versionId string) *ReleaseCreateRequestResourcesInner {
+func NewReleaseCreateRequestResourcesInner(resourceId int64, resourceType string, versionId ReleaseCreateRequestResourcesInnerVersionId) *ReleaseCreateRequestResourcesInner {
 	this := ReleaseCreateRequestResourcesInner{}
 	this.ResourceId = resourceId
 	this.ResourceType = resourceType
@@ -98,9 +98,9 @@ func (o *ReleaseCreateRequestResourcesInner) SetResourceType(v string) {
 }
 
 // GetVersionId returns the VersionId field value
-func (o *ReleaseCreateRequestResourcesInner) GetVersionId() string {
+func (o *ReleaseCreateRequestResourcesInner) GetVersionId() ReleaseCreateRequestResourcesInnerVersionId {
 	if o == nil {
-		var ret string
+		var ret ReleaseCreateRequestResourcesInnerVersionId
 		return ret
 	}
 
@@ -109,7 +109,7 @@ func (o *ReleaseCreateRequestResourcesInner) GetVersionId() string {
 
 // GetVersionIdOk returns a tuple with the VersionId field value
 // and a boolean to check if the value has been set.
-func (o *ReleaseCreateRequestResourcesInner) GetVersionIdOk() (*string, bool) {
+func (o *ReleaseCreateRequestResourcesInner) GetVersionIdOk() (*ReleaseCreateRequestResourcesInnerVersionId, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,7 +117,7 @@ func (o *ReleaseCreateRequestResourcesInner) GetVersionIdOk() (*string, bool) {
 }
 
 // SetVersionId sets field value
-func (o *ReleaseCreateRequestResourcesInner) SetVersionId(v string) {
+func (o *ReleaseCreateRequestResourcesInner) SetVersionId(v ReleaseCreateRequestResourcesInnerVersionId) {
 	o.VersionId = v
 }
 

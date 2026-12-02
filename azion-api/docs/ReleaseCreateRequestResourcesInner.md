@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ResourceId** | **int64** |  | 
 **ResourceType** | **string** |  | 
-**VersionId** | **string** |  | 
+**VersionId** | [**ReleaseCreateRequestResourcesInnerVersionId**](ReleaseCreateRequestResourcesInnerVersionId.md) |  | 
 
 ## Methods
 
 ### NewReleaseCreateRequestResourcesInner
 
-`func NewReleaseCreateRequestResourcesInner(resourceId int64, resourceType string, versionId string, ) *ReleaseCreateRequestResourcesInner`
+`func NewReleaseCreateRequestResourcesInner(resourceId int64, resourceType string, versionId ReleaseCreateRequestResourcesInnerVersionId, ) *ReleaseCreateRequestResourcesInner`
 
 NewReleaseCreateRequestResourcesInner instantiates a new ReleaseCreateRequestResourcesInner object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetResourceType sets ResourceType field to given value.
 
 ### GetVersionId
 
-`func (o *ReleaseCreateRequestResourcesInner) GetVersionId() string`
+`func (o *ReleaseCreateRequestResourcesInner) GetVersionId() ReleaseCreateRequestResourcesInnerVersionId`
 
 GetVersionId returns the VersionId field if non-nil, zero value otherwise.
 
 ### GetVersionIdOk
 
-`func (o *ReleaseCreateRequestResourcesInner) GetVersionIdOk() (*string, bool)`
+`func (o *ReleaseCreateRequestResourcesInner) GetVersionIdOk() (*ReleaseCreateRequestResourcesInnerVersionId, bool)`
 
 GetVersionIdOk returns a tuple with the VersionId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVersionId
 
-`func (o *ReleaseCreateRequestResourcesInner) SetVersionId(v string)`
+`func (o *ReleaseCreateRequestResourcesInner) SetVersionId(v ReleaseCreateRequestResourcesInnerVersionId)`
 
 SetVersionId sets VersionId field to given value.
 
