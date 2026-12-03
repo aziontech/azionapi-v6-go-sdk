@@ -24,7 +24,7 @@ var _ MappedNullable = &BuildAndActivateRequestResourcesInner{}
 type BuildAndActivateRequestResourcesInner struct {
 	ResourceId int64 `json:"resource_id"`
 	ResourceType string `json:"resource_type"`
-	VersionId *string `json:"version_id,omitempty"`
+	VersionId *ReleaseCreateRequestResourcesInnerVersionId `json:"version_id,omitempty"`
 }
 
 type _BuildAndActivateRequestResourcesInner BuildAndActivateRequestResourcesInner
@@ -97,9 +97,9 @@ func (o *BuildAndActivateRequestResourcesInner) SetResourceType(v string) {
 }
 
 // GetVersionId returns the VersionId field value if set, zero value otherwise.
-func (o *BuildAndActivateRequestResourcesInner) GetVersionId() string {
+func (o *BuildAndActivateRequestResourcesInner) GetVersionId() ReleaseCreateRequestResourcesInnerVersionId {
 	if o == nil || IsNil(o.VersionId) {
-		var ret string
+		var ret ReleaseCreateRequestResourcesInnerVersionId
 		return ret
 	}
 	return *o.VersionId
@@ -107,7 +107,7 @@ func (o *BuildAndActivateRequestResourcesInner) GetVersionId() string {
 
 // GetVersionIdOk returns a tuple with the VersionId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BuildAndActivateRequestResourcesInner) GetVersionIdOk() (*string, bool) {
+func (o *BuildAndActivateRequestResourcesInner) GetVersionIdOk() (*ReleaseCreateRequestResourcesInnerVersionId, bool) {
 	if o == nil || IsNil(o.VersionId) {
 		return nil, false
 	}
@@ -123,8 +123,8 @@ func (o *BuildAndActivateRequestResourcesInner) HasVersionId() bool {
 	return false
 }
 
-// SetVersionId gets a reference to the given string and assigns it to the VersionId field.
-func (o *BuildAndActivateRequestResourcesInner) SetVersionId(v string) {
+// SetVersionId gets a reference to the given ReleaseCreateRequestResourcesInnerVersionId and assigns it to the VersionId field.
+func (o *BuildAndActivateRequestResourcesInner) SetVersionId(v ReleaseCreateRequestResourcesInnerVersionId) {
 	o.VersionId = &v
 }
 

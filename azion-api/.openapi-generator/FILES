@@ -605,6 +605,7 @@ docs/ReleaseAsyncResponse.md
 docs/ReleaseAsyncResponseData.md
 docs/ReleaseCreateRequest.md
 docs/ReleaseCreateRequestResourcesInner.md
+docs/ReleaseCreateRequestResourcesInnerVersionId.md
 docs/ReleaseLastError.md
 docs/ReleaseOrigin.md
 docs/ReleaseRequest.md
@@ -1249,6 +1250,7 @@ model_release_async_response.go
 model_release_async_response_data.go
 model_release_create_request.go
 model_release_create_request_resources_inner.go
+model_release_create_request_resources_inner_version_id.go
 model_release_last_error.go
 model_release_origin.go
 model_release_request.go

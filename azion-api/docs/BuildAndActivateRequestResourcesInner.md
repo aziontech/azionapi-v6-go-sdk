@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ResourceId** | **int64** |  | 
 **ResourceType** | **string** |  | 
-**VersionId** | Pointer to **string** |  | [optional] 
+**VersionId** | Pointer to [**ReleaseCreateRequestResourcesInnerVersionId**](ReleaseCreateRequestResourcesInnerVersionId.md) |  | [optional] 
 
 ## Methods
 
@@ -69,20 +69,20 @@ SetResourceType sets ResourceType field to given value.
 
 ### GetVersionId
 
-`func (o *BuildAndActivateRequestResourcesInner) GetVersionId() string`
+`func (o *BuildAndActivateRequestResourcesInner) GetVersionId() ReleaseCreateRequestResourcesInnerVersionId`
 
 GetVersionId returns the VersionId field if non-nil, zero value otherwise.
 
 ### GetVersionIdOk
 
-`func (o *BuildAndActivateRequestResourcesInner) GetVersionIdOk() (*string, bool)`
+`func (o *BuildAndActivateRequestResourcesInner) GetVersionIdOk() (*ReleaseCreateRequestResourcesInnerVersionId, bool)`
 
 GetVersionIdOk returns a tuple with the VersionId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVersionId
 
-`func (o *BuildAndActivateRequestResourcesInner) SetVersionId(v string)`
+`func (o *BuildAndActivateRequestResourcesInner) SetVersionId(v ReleaseCreateRequestResourcesInnerVersionId)`
 
 SetVersionId sets VersionId field to given value.
 

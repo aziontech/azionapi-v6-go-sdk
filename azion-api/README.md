@@ -915,6 +915,7 @@ Class | Method | HTTP request | Description
  - [ReleaseAsyncResponseData](docs/ReleaseAsyncResponseData.md)
  - [ReleaseCreateRequest](docs/ReleaseCreateRequest.md)
  - [ReleaseCreateRequestResourcesInner](docs/ReleaseCreateRequestResourcesInner.md)
+ - [ReleaseCreateRequestResourcesInnerVersionId](docs/ReleaseCreateRequestResourcesInnerVersionId.md)
  - [ReleaseLastError](docs/ReleaseLastError.md)
  - [ReleaseOrigin](docs/ReleaseOrigin.md)
  - [ReleaseRequest](docs/ReleaseRequest.md)
