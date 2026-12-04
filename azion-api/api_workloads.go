@@ -744,7 +744,7 @@ func (r ApiListWorkloadsRequest) Name(name string) ApiListWorkloadsRequest {
 	return r
 }
 
-// Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified) Unknown names answer 400.
+// Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified, tls.minimum_version, mtls.enabled, mtls.config.certificate, mtls.config.verification) Unknown names answer 400.
 func (r ApiListWorkloadsRequest) Ordering(ordering string) ApiListWorkloadsRequest {
 	r.ordering = &ordering
 	return r

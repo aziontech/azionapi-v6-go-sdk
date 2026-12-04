@@ -28,6 +28,9 @@ type NetworkListSummary struct {
 	LastEditor *string `json:"last_editor,omitempty"`
 	LastModified *time.Time `json:"last_modified,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// Tag or version the account acquired in the marketplace; null when it did not acquire the resource.
+	AcquiredVersion NullableString `json:"acquired_version,omitempty"`
+	Vendor NullableString `json:"vendor,omitempty"`
 	// ID of the version metadata (use in /versions/{id} URLs)
 	VersionId NullableString `json:"version_id,omitempty"`
 	// Build state of this version (queued, building, ready, error, ...)
@@ -243,6 +246,90 @@ func (o *NetworkListSummary) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
+// GetAcquiredVersion returns the AcquiredVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkListSummary) GetAcquiredVersion() string {
+	if o == nil || IsNil(o.AcquiredVersion.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AcquiredVersion.Get()
+}
+
+// GetAcquiredVersionOk returns a tuple with the AcquiredVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkListSummary) GetAcquiredVersionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AcquiredVersion.Get(), o.AcquiredVersion.IsSet()
+}
+
+// HasAcquiredVersion returns a boolean if a field has been set.
+func (o *NetworkListSummary) HasAcquiredVersion() bool {
+	if o != nil && o.AcquiredVersion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcquiredVersion gets a reference to the given NullableString and assigns it to the AcquiredVersion field.
+func (o *NetworkListSummary) SetAcquiredVersion(v string) {
+	o.AcquiredVersion.Set(&v)
+}
+// SetAcquiredVersionNil sets the value for AcquiredVersion to be an explicit nil
+func (o *NetworkListSummary) SetAcquiredVersionNil() {
+	o.AcquiredVersion.Set(nil)
+}
+
+// UnsetAcquiredVersion ensures that no value is present for AcquiredVersion, not even an explicit nil
+func (o *NetworkListSummary) UnsetAcquiredVersion() {
+	o.AcquiredVersion.Unset()
+}
+
+// GetVendor returns the Vendor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NetworkListSummary) GetVendor() string {
+	if o == nil || IsNil(o.Vendor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Vendor.Get()
+}
+
+// GetVendorOk returns a tuple with the Vendor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NetworkListSummary) GetVendorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Vendor.Get(), o.Vendor.IsSet()
+}
+
+// HasVendor returns a boolean if a field has been set.
+func (o *NetworkListSummary) HasVendor() bool {
+	if o != nil && o.Vendor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVendor gets a reference to the given NullableString and assigns it to the Vendor field.
+func (o *NetworkListSummary) SetVendor(v string) {
+	o.Vendor.Set(&v)
+}
+// SetVendorNil sets the value for Vendor to be an explicit nil
+func (o *NetworkListSummary) SetVendorNil() {
+	o.Vendor.Set(nil)
+}
+
+// UnsetVendor ensures that no value is present for Vendor, not even an explicit nil
+func (o *NetworkListSummary) UnsetVendor() {
+	o.Vendor.Unset()
+}
+
 // GetVersionId returns the VersionId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *NetworkListSummary) GetVersionId() string {
 	if o == nil || IsNil(o.VersionId.Get()) {
@@ -354,6 +441,12 @@ func (o NetworkListSummary) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["created_at"] = o.CreatedAt
+	}
+	if o.AcquiredVersion.IsSet() {
+		toSerialize["acquired_version"] = o.AcquiredVersion.Get()
+	}
+	if o.Vendor.IsSet() {
+		toSerialize["vendor"] = o.Vendor.Get()
 	}
 	if o.VersionId.IsSet() {
 		toSerialize["version_id"] = o.VersionId.Get()

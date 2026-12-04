@@ -31,7 +31,9 @@ type FunctionVersion struct {
 	DefaultArgs interface{} `json:"default_args,omitempty"`
 	AzionForm *FunctionsAzionForm `json:"azion_form,omitempty"`
 	ReferenceCount *int64 `json:"reference_count,omitempty"`
-	Vendor *string `json:"vendor,omitempty"`
+	// Tag or version the account acquired in the marketplace; null when it did not acquire the resource.
+	AcquiredVersion NullableString `json:"acquired_version,omitempty"`
+	Vendor NullableString `json:"vendor,omitempty"`
 	// String containing the function code. Maximum size: 50.0MB
 	Code *string `json:"code,omitempty"`
 	// Resources this version references, grouped by resource type. Present only when the request sets dependencies=true.
@@ -344,36 +346,88 @@ func (o *FunctionVersion) SetReferenceCount(v int64) {
 	o.ReferenceCount = &v
 }
 
-// GetVendor returns the Vendor field value if set, zero value otherwise.
-func (o *FunctionVersion) GetVendor() string {
-	if o == nil || IsNil(o.Vendor) {
+// GetAcquiredVersion returns the AcquiredVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FunctionVersion) GetAcquiredVersion() string {
+	if o == nil || IsNil(o.AcquiredVersion.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Vendor
+	return *o.AcquiredVersion.Get()
 }
 
-// GetVendorOk returns a tuple with the Vendor field value if set, nil otherwise
+// GetAcquiredVersionOk returns a tuple with the AcquiredVersion field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *FunctionVersion) GetVendorOk() (*string, bool) {
-	if o == nil || IsNil(o.Vendor) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FunctionVersion) GetAcquiredVersionOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Vendor, true
+	return o.AcquiredVersion.Get(), o.AcquiredVersion.IsSet()
 }
 
-// HasVendor returns a boolean if a field has been set.
-func (o *FunctionVersion) HasVendor() bool {
-	if o != nil && !IsNil(o.Vendor) {
+// HasAcquiredVersion returns a boolean if a field has been set.
+func (o *FunctionVersion) HasAcquiredVersion() bool {
+	if o != nil && o.AcquiredVersion.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetVendor gets a reference to the given string and assigns it to the Vendor field.
+// SetAcquiredVersion gets a reference to the given NullableString and assigns it to the AcquiredVersion field.
+func (o *FunctionVersion) SetAcquiredVersion(v string) {
+	o.AcquiredVersion.Set(&v)
+}
+// SetAcquiredVersionNil sets the value for AcquiredVersion to be an explicit nil
+func (o *FunctionVersion) SetAcquiredVersionNil() {
+	o.AcquiredVersion.Set(nil)
+}
+
+// UnsetAcquiredVersion ensures that no value is present for AcquiredVersion, not even an explicit nil
+func (o *FunctionVersion) UnsetAcquiredVersion() {
+	o.AcquiredVersion.Unset()
+}
+
+// GetVendor returns the Vendor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FunctionVersion) GetVendor() string {
+	if o == nil || IsNil(o.Vendor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Vendor.Get()
+}
+
+// GetVendorOk returns a tuple with the Vendor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FunctionVersion) GetVendorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Vendor.Get(), o.Vendor.IsSet()
+}
+
+// HasVendor returns a boolean if a field has been set.
+func (o *FunctionVersion) HasVendor() bool {
+	if o != nil && o.Vendor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVendor gets a reference to the given NullableString and assigns it to the Vendor field.
 func (o *FunctionVersion) SetVendor(v string) {
-	o.Vendor = &v
+	o.Vendor.Set(&v)
+}
+// SetVendorNil sets the value for Vendor to be an explicit nil
+func (o *FunctionVersion) SetVendorNil() {
+	o.Vendor.Set(nil)
+}
+
+// UnsetVendor ensures that no value is present for Vendor, not even an explicit nil
+func (o *FunctionVersion) UnsetVendor() {
+	o.Vendor.Unset()
 }
 
 // GetCode returns the Code field value if set, zero value otherwise.
@@ -1038,8 +1092,11 @@ func (o FunctionVersion) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReferenceCount) {
 		toSerialize["reference_count"] = o.ReferenceCount
 	}
-	if !IsNil(o.Vendor) {
-		toSerialize["vendor"] = o.Vendor
+	if o.AcquiredVersion.IsSet() {
+		toSerialize["acquired_version"] = o.AcquiredVersion.Get()
+	}
+	if o.Vendor.IsSet() {
+		toSerialize["vendor"] = o.Vendor.Get()
 	}
 	if !IsNil(o.Code) {
 		toSerialize["code"] = o.Code
