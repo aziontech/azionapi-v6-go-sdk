@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **DefaultArgs** | Pointer to **interface{}** |  | [optional] 
 **AzionForm** | Pointer to [**FunctionsAzionForm**](FunctionsAzionForm.md) |  | [optional] 
 **ReferenceCount** | Pointer to **int64** |  | [optional] 
-**Vendor** | Pointer to **string** |  | [optional] 
+**AcquiredVersion** | Pointer to **NullableString** | Tag or version the account acquired in the marketplace; null when it did not acquire the resource. | [optional] 
+**Vendor** | Pointer to **NullableString** |  | [optional] 
 **Code** | Pointer to **string** | String containing the function code. Maximum size: 50.0MB | [optional] 
 **Dependencies** | Pointer to [**[]map[string][]ApplicationVersionDependenciesInnerValueInnerDependenciesInnerValueInner**](map[string][]ApplicationVersionDependenciesInnerValueInnerDependenciesInnerValueInner.md) | Resources this version references, grouped by resource type. Present only when the request sets dependencies&#x3D;true. | [optional] 
 **VersionId** | Pointer to **string** | ID of the version metadata | [optional] 
@@ -261,6 +262,41 @@ SetReferenceCount sets ReferenceCount field to given value.
 
 HasReferenceCount returns a boolean if a field has been set.
 
+### GetAcquiredVersion
+
+`func (o *FunctionVersion) GetAcquiredVersion() string`
+
+GetAcquiredVersion returns the AcquiredVersion field if non-nil, zero value otherwise.
+
+### GetAcquiredVersionOk
+
+`func (o *FunctionVersion) GetAcquiredVersionOk() (*string, bool)`
+
+GetAcquiredVersionOk returns a tuple with the AcquiredVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAcquiredVersion
+
+`func (o *FunctionVersion) SetAcquiredVersion(v string)`
+
+SetAcquiredVersion sets AcquiredVersion field to given value.
+
+### HasAcquiredVersion
+
+`func (o *FunctionVersion) HasAcquiredVersion() bool`
+
+HasAcquiredVersion returns a boolean if a field has been set.
+
+### SetAcquiredVersionNil
+
+`func (o *FunctionVersion) SetAcquiredVersionNil(b bool)`
+
+ SetAcquiredVersionNil sets the value for AcquiredVersion to be an explicit nil
+
+### UnsetAcquiredVersion
+`func (o *FunctionVersion) UnsetAcquiredVersion()`
+
+UnsetAcquiredVersion ensures that no value is present for AcquiredVersion, not even an explicit nil
 ### GetVendor
 
 `func (o *FunctionVersion) GetVendor() string`
@@ -286,6 +322,16 @@ SetVendor sets Vendor field to given value.
 
 HasVendor returns a boolean if a field has been set.
 
+### SetVendorNil
+
+`func (o *FunctionVersion) SetVendorNil(b bool)`
+
+ SetVendorNil sets the value for Vendor to be an explicit nil
+
+### UnsetVendor
+`func (o *FunctionVersion) UnsetVendor()`
+
+UnsetVendor ensures that no value is present for Vendor, not even an explicit nil
 ### GetCode
 
 `func (o *FunctionVersion) GetCode() string`
