@@ -248,7 +248,7 @@ func main() {
 	lastModifiedLte := time.Now() // time.Time | Filter by last modified date (less than or equal). (optional)
 	mtlsTrustedCaCertificateId := []int64{int64(123)} // []int64 | Filter by mTLS trusted CA certificate id (accepts comma-separated values). It matches `mtls.config.certificate`. (optional)
 	name := "name_example" // string | Filter by name (case-insensitive, partial match). (optional)
-	ordering := "ordering_example" // string | Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified) Unknown names answer 400. (optional)
+	ordering := "ordering_example" // string | Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified, tls.minimum_version, mtls.enabled, mtls.config.certificate, mtls.config.verification) Unknown names answer 400. (optional)
 	page := int64(789) // int64 | A page number within the paginated result set. (optional)
 	pageSize := int32(56) // int32 | A numeric value that indicates the number of items per page. (optional)
 	search := "search_example" // string | A search term to filter results. Searches across the following fields: id, name, last_editor, last_modified, workload_domain, and the domains shown in `bindings[].domains[].domain` (bound domains and CNAMEs). (optional)
@@ -287,7 +287,7 @@ Name | Type | Description  | Notes
  **lastModifiedLte** | **time.Time** | Filter by last modified date (less than or equal). | 
  **mtlsTrustedCaCertificateId** | **[]int64** | Filter by mTLS trusted CA certificate id (accepts comma-separated values). It matches &#x60;mtls.config.certificate&#x60;. | 
  **name** | **string** | Filter by name (case-insensitive, partial match). | 
- **ordering** | **string** | Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified) Unknown names answer 400. | 
+ **ordering** | **string** | Which field to use when ordering the results. (Valid fields: id, name, last_editor, last_modified, tls.minimum_version, mtls.enabled, mtls.config.certificate, mtls.config.verification) Unknown names answer 400. | 
  **page** | **int64** | A page number within the paginated result set. | 
  **pageSize** | **int32** | A numeric value that indicates the number of items per page. | 
  **search** | **string** | A search term to filter results. Searches across the following fields: id, name, last_editor, last_modified, workload_domain, and the domains shown in &#x60;bindings[].domains[].domain&#x60; (bound domains and CNAMEs). | 
