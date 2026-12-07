@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **LastEditor** | Pointer to **string** |  | [optional] 
 **LastModified** | Pointer to **time.Time** |  | [optional] 
 **CreatedAt** | Pointer to **time.Time** |  | [optional] 
+**AcquiredVersion** | Pointer to **NullableString** | Tag or version the account acquired in the marketplace; null when it did not acquire the resource. | [optional] 
+**Vendor** | Pointer to **NullableString** |  | [optional] 
 **VersionId** | Pointer to **NullableString** | ID of the version metadata (use in /versions/{id} URLs) | [optional] 
 **VersionState** | Pointer to **NullableString** | Build state of this version (queued, building, ready, error, ...) | [optional] 
 
@@ -182,6 +184,76 @@ SetCreatedAt sets CreatedAt field to given value.
 
 HasCreatedAt returns a boolean if a field has been set.
 
+### GetAcquiredVersion
+
+`func (o *NetworkListSummary) GetAcquiredVersion() string`
+
+GetAcquiredVersion returns the AcquiredVersion field if non-nil, zero value otherwise.
+
+### GetAcquiredVersionOk
+
+`func (o *NetworkListSummary) GetAcquiredVersionOk() (*string, bool)`
+
+GetAcquiredVersionOk returns a tuple with the AcquiredVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAcquiredVersion
+
+`func (o *NetworkListSummary) SetAcquiredVersion(v string)`
+
+SetAcquiredVersion sets AcquiredVersion field to given value.
+
+### HasAcquiredVersion
+
+`func (o *NetworkListSummary) HasAcquiredVersion() bool`
+
+HasAcquiredVersion returns a boolean if a field has been set.
+
+### SetAcquiredVersionNil
+
+`func (o *NetworkListSummary) SetAcquiredVersionNil(b bool)`
+
+ SetAcquiredVersionNil sets the value for AcquiredVersion to be an explicit nil
+
+### UnsetAcquiredVersion
+`func (o *NetworkListSummary) UnsetAcquiredVersion()`
+
+UnsetAcquiredVersion ensures that no value is present for AcquiredVersion, not even an explicit nil
+### GetVendor
+
+`func (o *NetworkListSummary) GetVendor() string`
+
+GetVendor returns the Vendor field if non-nil, zero value otherwise.
+
+### GetVendorOk
+
+`func (o *NetworkListSummary) GetVendorOk() (*string, bool)`
+
+GetVendorOk returns a tuple with the Vendor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVendor
+
+`func (o *NetworkListSummary) SetVendor(v string)`
+
+SetVendor sets Vendor field to given value.
+
+### HasVendor
+
+`func (o *NetworkListSummary) HasVendor() bool`
+
+HasVendor returns a boolean if a field has been set.
+
+### SetVendorNil
+
+`func (o *NetworkListSummary) SetVendorNil(b bool)`
+
+ SetVendorNil sets the value for Vendor to be an explicit nil
+
+### UnsetVendor
+`func (o *NetworkListSummary) UnsetVendor()`
+
+UnsetVendor ensures that no value is present for Vendor, not even an explicit nil
 ### GetVersionId
 
 `func (o *NetworkListSummary) GetVersionId() string`
