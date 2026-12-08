@@ -313,6 +313,12 @@ Class | Method | HTTP request | Description
 *FunctionsAPI* | [**PartialUpdateFunction**](docs/FunctionsAPI.md#partialupdatefunction) | **Patch** /workspace/functions/{function_id} | Partially update an Function
 *FunctionsAPI* | [**RetrieveFunction**](docs/FunctionsAPI.md#retrievefunction) | **Get** /workspace/functions/{function_id} | Retrieve details of an Function
 *FunctionsAPI* | [**UpdateFunction**](docs/FunctionsAPI.md#updatefunction) | **Put** /workspace/functions/{function_id} | Update an Function
+*MarketplaceAcquisitionsAPI* | [**AcquireMarketplaceItem**](docs/MarketplaceAcquisitionsAPI.md#acquiremarketplaceitem) | **Post** /marketplace/items/{publisher}/{item}/acquisitions | Acquire an item
+*MarketplaceCategoriesAPI* | [**ListMarketplaceCategories**](docs/MarketplaceCategoriesAPI.md#listmarketplacecategories) | **Get** /marketplace/categories | List Categories
+*MarketplaceItemVersionsAPI* | [**PublishMarketplaceItemVersion**](docs/MarketplaceItemVersionsAPI.md#publishmarketplaceitemversion) | **Post** /marketplace/items/{publisher}/{item}/versions | Publish a version
+*MarketplaceItemVersionsAPI* | [**UpdateMarketplaceItemTag**](docs/MarketplaceItemVersionsAPI.md#updatemarketplaceitemtag) | **Put** /marketplace/items/{publisher}/{item}/tags/{tag} | Point a named tag
+*MarketplaceItemsAPI* | [**ListMarketplaceItems**](docs/MarketplaceItemsAPI.md#listmarketplaceitems) | **Get** /marketplace/items | List Items
+*MarketplaceItemsAPI* | [**RetrieveMarketplaceItem**](docs/MarketplaceItemsAPI.md#retrievemarketplaceitem) | **Get** /marketplace/items/{publisher}/{item} | Retrieve details of an Item
 *NetworkListVersionsAPI* | [**ArchiveNetworkListVersion**](docs/NetworkListVersionsAPI.md#archivenetworklistversion) | **Post** /workspace/network_lists/{network_list_id}/versions/{version_id}/archive | Archive a Network List version
 *NetworkListVersionsAPI* | [**BuildNetworkListVersion**](docs/NetworkListVersionsAPI.md#buildnetworklistversion) | **Post** /workspace/network_lists/{network_list_id}/versions/{version_id}/build | Build a Network List version
 *NetworkListVersionsAPI* | [**CancelNetworkListVersionBuild**](docs/NetworkListVersionsAPI.md#cancelnetworklistversionbuild) | **Post** /workspace/network_lists/{network_list_id}/versions/{version_id}/cancel | Cancel a Network List version build
@@ -358,6 +364,7 @@ Class | Method | HTTP request | Description
 *StorageObjectsAPI* | [**CreateObject**](docs/StorageObjectsAPI.md#createobject) | **Post** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Create new object key.
 *StorageObjectsAPI* | [**DeleteObject**](docs/StorageObjectsAPI.md#deleteobject) | **Delete** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Delete object key
 *StorageObjectsAPI* | [**ListObjects**](docs/StorageObjectsAPI.md#listobjects) | **Get** /workspace/storage/buckets/{bucket_name}/objects | List objects from bucket
+*StorageObjectsAPI* | [**PartialUpdateObject**](docs/StorageObjectsAPI.md#partialupdateobject) | **Patch** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Rename object
 *StorageObjectsAPI* | [**RetrieveObject**](docs/StorageObjectsAPI.md#retrieveobject) | **Get** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Download object
 *StorageObjectsAPI* | [**UpdateObject**](docs/StorageObjectsAPI.md#updateobject) | **Put** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Update the object key.
 *VariableVersionsAPI* | [**ListVariableVersions**](docs/VariableVersionsAPI.md#listvariableversions) | **Get** /variables/{variable_id}/versions | List Variable Versions
@@ -418,6 +425,9 @@ Class | Method | HTTP request | Description
  - [AWSKinesisFirehoseEndpoint](docs/AWSKinesisFirehoseEndpoint.md)
  - [AWSKinesisFirehoseEndpointRequest](docs/AWSKinesisFirehoseEndpointRequest.md)
  - [AccountRelease](docs/AccountRelease.md)
+ - [AcquireItemRequest](docs/AcquireItemRequest.md)
+ - [Acquisition](docs/Acquisition.md)
+ - [AcquisitionResponse](docs/AcquisitionResponse.md)
  - [ActivateReleaseRequest](docs/ActivateReleaseRequest.md)
  - [Address](docs/Address.md)
  - [AddressLoadBalancerModule](docs/AddressLoadBalancerModule.md)
@@ -492,6 +502,7 @@ Class | Method | HTTP request | Description
  - [CacheVaryByQuerystringModule](docs/CacheVaryByQuerystringModule.md)
  - [CacheVaryByQuerystringModuleRequest](docs/CacheVaryByQuerystringModuleRequest.md)
  - [CancelReleaseRequest](docs/CancelReleaseRequest.md)
+ - [Category](docs/Category.md)
  - [Certificate](docs/Certificate.md)
  - [CertificateCreate](docs/CertificateCreate.md)
  - [CertificateRequest](docs/CertificateRequest.md)
@@ -694,6 +705,11 @@ Class | Method | HTTP request | Description
  - [InputInputDataSourceAttributes](docs/InputInputDataSourceAttributes.md)
  - [InputInputDataSourceAttributesRequest](docs/InputInputDataSourceAttributesRequest.md)
  - [InputShared](docs/InputShared.md)
+ - [Item](docs/Item.md)
+ - [ItemCategoriesInner](docs/ItemCategoriesInner.md)
+ - [ItemDetail](docs/ItemDetail.md)
+ - [ItemPublisher](docs/ItemPublisher.md)
+ - [ItemResponse](docs/ItemResponse.md)
  - [JSONAPIErrorObject](docs/JSONAPIErrorObject.md)
  - [JSONAPIErrorSource](docs/JSONAPIErrorSource.md)
  - [KafkaEndpoint](docs/KafkaEndpoint.md)
@@ -714,6 +730,7 @@ Class | Method | HTTP request | Description
  - [MTLSConfig](docs/MTLSConfig.md)
  - [MTLSConfigRequest](docs/MTLSConfigRequest.md)
  - [MTLSRequest](docs/MTLSRequest.md)
+ - [MoveTagRequest](docs/MoveTagRequest.md)
  - [NetworkList](docs/NetworkList.md)
  - [NetworkListOriginShieldIPs](docs/NetworkListOriginShieldIPs.md)
  - [NetworkListOriginShieldIPsRetrieveResponse](docs/NetworkListOriginShieldIPsRetrieveResponse.md)
@@ -772,6 +789,7 @@ Class | Method | HTTP request | Description
  - [PaginatedApplicationVersionList](docs/PaginatedApplicationVersionList.md)
  - [PaginatedBucketList](docs/PaginatedBucketList.md)
  - [PaginatedCacheSettingList](docs/PaginatedCacheSettingList.md)
+ - [PaginatedCategoryList](docs/PaginatedCategoryList.md)
  - [PaginatedCertificateList](docs/PaginatedCertificateList.md)
  - [PaginatedCertificateRevocationList](docs/PaginatedCertificateRevocationList.md)
  - [PaginatedCertificateRevocationListVersionList](docs/PaginatedCertificateRevocationListVersionList.md)
@@ -796,6 +814,7 @@ Class | Method | HTTP request | Description
  - [PaginatedFunctionInstanceList](docs/PaginatedFunctionInstanceList.md)
  - [PaginatedFunctionSummaryList](docs/PaginatedFunctionSummaryList.md)
  - [PaginatedFunctionVersionList](docs/PaginatedFunctionVersionList.md)
+ - [PaginatedItemList](docs/PaginatedItemList.md)
  - [PaginatedNetworkListSummaryList](docs/PaginatedNetworkListSummaryList.md)
  - [PaginatedNetworkListVersionList](docs/PaginatedNetworkListVersionList.md)
  - [PaginatedPolicyList](docs/PaginatedPolicyList.md)
@@ -812,6 +831,7 @@ Class | Method | HTTP request | Description
  - [PaginatedWAFVersionList](docs/PaginatedWAFVersionList.md)
  - [PaginatedWorkloadList](docs/PaginatedWorkloadList.md)
  - [PaginatedWorkloadVersionList](docs/PaginatedWorkloadVersionList.md)
+ - [PartialUpdateObjectRequest](docs/PartialUpdateObjectRequest.md)
  - [PatchedAWS4HMACAttributesRequest](docs/PatchedAWS4HMACAttributesRequest.md)
  - [PatchedAWS4HMACRequest](docs/PatchedAWS4HMACRequest.md)
  - [PatchedAddressLoadBalancerModuleRequest](docs/PatchedAddressLoadBalancerModuleRequest.md)
@@ -905,6 +925,8 @@ Class | Method | HTTP request | Description
  - [PromoteReleaseRequest](docs/PromoteReleaseRequest.md)
  - [Protocols](docs/Protocols.md)
  - [ProtocolsRequest](docs/ProtocolsRequest.md)
+ - [PublishVersionRequest](docs/PublishVersionRequest.md)
+ - [PublishVersionRequestResourcesInner](docs/PublishVersionRequestResourcesInner.md)
  - [Purge](docs/Purge.md)
  - [PurgeRequest](docs/PurgeRequest.md)
  - [PurgeResponse](docs/PurgeResponse.md)
@@ -964,6 +986,8 @@ Class | Method | HTTP request | Description
  - [TOTPDeviceList](docs/TOTPDeviceList.md)
  - [TOTPDeviceResponse](docs/TOTPDeviceResponse.md)
  - [TOTPVerificationRequest](docs/TOTPVerificationRequest.md)
+ - [Tag](docs/Tag.md)
+ - [TagResponse](docs/TagResponse.md)
  - [Template](docs/Template.md)
  - [TemplateRequest](docs/TemplateRequest.md)
  - [TemplateResponse](docs/TemplateResponse.md)
@@ -1003,6 +1027,8 @@ Class | Method | HTTP request | Description
  - [VariableVersionCreateInputRequest](docs/VariableVersionCreateInputRequest.md)
  - [VariableVersionListItem](docs/VariableVersionListItem.md)
  - [VariableVersionUpdateInputRequest](docs/VariableVersionUpdateInputRequest.md)
+ - [Version](docs/Version.md)
+ - [VersionResponse](docs/VersionResponse.md)
  - [WAF](docs/WAF.md)
  - [WAFEngineSettingsAttributesField](docs/WAFEngineSettingsAttributesField.md)
  - [WAFEngineSettingsAttributesFieldRequest](docs/WAFEngineSettingsAttributesFieldRequest.md)
