@@ -124,6 +124,14 @@ type APIClient struct {
 
 	FunctionsAPI *FunctionsAPIService
 
+	MarketplaceAcquisitionsAPI *MarketplaceAcquisitionsAPIService
+
+	MarketplaceCategoriesAPI *MarketplaceCategoriesAPIService
+
+	MarketplaceItemVersionsAPI *MarketplaceItemVersionsAPIService
+
+	MarketplaceItemsAPI *MarketplaceItemsAPIService
+
 	NetworkListVersionsAPI *NetworkListVersionsAPIService
 
 	NetworkListsAPI *NetworkListsAPIService
@@ -224,6 +232,10 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.FirewallsRulesEngineAPI = (*FirewallsRulesEngineAPIService)(&c.common)
 	c.FunctionVersionsAPI = (*FunctionVersionsAPIService)(&c.common)
 	c.FunctionsAPI = (*FunctionsAPIService)(&c.common)
+	c.MarketplaceAcquisitionsAPI = (*MarketplaceAcquisitionsAPIService)(&c.common)
+	c.MarketplaceCategoriesAPI = (*MarketplaceCategoriesAPIService)(&c.common)
+	c.MarketplaceItemVersionsAPI = (*MarketplaceItemVersionsAPIService)(&c.common)
+	c.MarketplaceItemsAPI = (*MarketplaceItemsAPIService)(&c.common)
 	c.NetworkListVersionsAPI = (*NetworkListVersionsAPIService)(&c.common)
 	c.NetworkListsAPI = (*NetworkListsAPIService)(&c.common)
 	c.PolicyLockoutPolicyAPI = (*PolicyLockoutPolicyAPIService)(&c.common)

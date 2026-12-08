@@ -17,7 +17,7 @@ import (
 )
 
 
-// ReleaseCreateRequestResourcesInnerVersionId The version short_id, or the marketplace tag (e.g. `latest`) of an item (`network_list`) the client holds by that tag.
+// ReleaseCreateRequestResourcesInnerVersionId The version short_id, or the marketplace tag (`latest` or a semver such as `1.0.0`) of an item (`waf`, `function`, `connector`, `network_list`) the client holds.
 type ReleaseCreateRequestResourcesInnerVersionId struct {
 	String *string
 }
