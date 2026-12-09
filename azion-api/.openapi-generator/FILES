@@ -517,6 +517,7 @@ docs/PaginatedWAFRuleList.md
 docs/PaginatedWAFVersionList.md
 docs/PaginatedWorkloadList.md
 docs/PaginatedWorkloadVersionList.md
+docs/PartialUpdateObjectRequest.md
 docs/PatchedAWS4HMACAttributesRequest.md
 docs/PatchedAWS4HMACRequest.md
 docs/PatchedAddressLoadBalancerModuleRequest.md
@@ -1181,6 +1182,7 @@ model_paginated_waf_rule_list.go
 model_paginated_waf_version_list.go
 model_paginated_workload_list.go
 model_paginated_workload_version_list.go
+model_partial_update_object_request.go
 model_patched_address_load_balancer_module_request.go
 model_patched_address_modules_request.go
 model_patched_address_request.go

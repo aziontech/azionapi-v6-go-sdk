@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**CreateObject**](StorageObjectsAPI.md#CreateObject) | **Post** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Create new object key.
 [**DeleteObject**](StorageObjectsAPI.md#DeleteObject) | **Delete** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Delete object key
 [**ListObjects**](StorageObjectsAPI.md#ListObjects) | **Get** /workspace/storage/buckets/{bucket_name}/objects | List objects from bucket
+[**PartialUpdateObject**](StorageObjectsAPI.md#PartialUpdateObject) | **Patch** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Rename object
 [**RetrieveObject**](StorageObjectsAPI.md#RetrieveObject) | **Get** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Download object
 [**UpdateObject**](StorageObjectsAPI.md#UpdateObject) | **Put** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Update the object key.
 
@@ -312,6 +313,81 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PartialUpdateObject
+
+> SuccessObjectOperation PartialUpdateObject(ctx, bucketName, objectKey).PartialUpdateObjectRequest(partialUpdateObjectRequest).Execute()
+
+Rename object
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	bucketName := "bucketName_example" // string | The name of the bucket
+	objectKey := "objectKey_example" // string | The key/path of the object within the bucket
+	partialUpdateObjectRequest := *openapiclient.NewPartialUpdateObjectRequest("ObjectKey_example") // PartialUpdateObjectRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StorageObjectsAPI.PartialUpdateObject(context.Background(), bucketName, objectKey).PartialUpdateObjectRequest(partialUpdateObjectRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StorageObjectsAPI.PartialUpdateObject``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PartialUpdateObject`: SuccessObjectOperation
+	fmt.Fprintf(os.Stdout, "Response from `StorageObjectsAPI.PartialUpdateObject`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**bucketName** | **string** | The name of the bucket | 
+**objectKey** | **string** | The key/path of the object within the bucket | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPartialUpdateObjectRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **partialUpdateObjectRequest** | [**PartialUpdateObjectRequest**](PartialUpdateObjectRequest.md) |  | 
+
+### Return type
+
+[**SuccessObjectOperation**](SuccessObjectOperation.md)
+
+### Authorization
+
+[TokenAuth](../README.md#TokenAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

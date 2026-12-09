@@ -363,6 +363,7 @@ Class | Method | HTTP request | Description
 *StorageObjectsAPI* | [**CreateObject**](docs/StorageObjectsAPI.md#createobject) | **Post** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Create new object key.
 *StorageObjectsAPI* | [**DeleteObject**](docs/StorageObjectsAPI.md#deleteobject) | **Delete** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Delete object key
 *StorageObjectsAPI* | [**ListObjects**](docs/StorageObjectsAPI.md#listobjects) | **Get** /workspace/storage/buckets/{bucket_name}/objects | List objects from bucket
+*StorageObjectsAPI* | [**PartialUpdateObject**](docs/StorageObjectsAPI.md#partialupdateobject) | **Patch** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Rename object
 *StorageObjectsAPI* | [**RetrieveObject**](docs/StorageObjectsAPI.md#retrieveobject) | **Get** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Download object
 *StorageObjectsAPI* | [**UpdateObject**](docs/StorageObjectsAPI.md#updateobject) | **Put** /workspace/storage/buckets/{bucket_name}/objects/{object_key} | Update the object key.
 *VariableVersionsAPI* | [**ListVariableVersions**](docs/VariableVersionsAPI.md#listvariableversions) | **Get** /variables/{variable_id}/versions | List Variable Versions
@@ -828,6 +829,7 @@ Class | Method | HTTP request | Description
  - [PaginatedWAFVersionList](docs/PaginatedWAFVersionList.md)
  - [PaginatedWorkloadList](docs/PaginatedWorkloadList.md)
  - [PaginatedWorkloadVersionList](docs/PaginatedWorkloadVersionList.md)
+ - [PartialUpdateObjectRequest](docs/PartialUpdateObjectRequest.md)
  - [PatchedAWS4HMACAttributesRequest](docs/PatchedAWS4HMACAttributesRequest.md)
  - [PatchedAWS4HMACRequest](docs/PatchedAWS4HMACRequest.md)
  - [PatchedAddressLoadBalancerModuleRequest](docs/PatchedAddressLoadBalancerModuleRequest.md)
