@@ -39,6 +39,10 @@ api_firewalls_function.go
 api_firewalls_rules_engine.go
 api_function_versions.go
 api_functions.go
+api_marketplace_acquisitions.go
+api_marketplace_categories.go
+api_marketplace_item_versions.go
+api_marketplace_items.go
 api_network_list_versions.go
 api_network_lists.go
 api_policy_lockout_policy.go
@@ -65,6 +69,9 @@ docs/AWS4HMACRequest.md
 docs/AWSKinesisFirehoseEndpoint.md
 docs/AWSKinesisFirehoseEndpointRequest.md
 docs/AccountRelease.md
+docs/AcquireItemRequest.md
+docs/Acquisition.md
+docs/AcquisitionResponse.md
 docs/ActivateReleaseRequest.md
 docs/Address.md
 docs/AddressLoadBalancerModule.md
@@ -151,6 +158,7 @@ docs/CacheVaryByDevicesModuleRequest.md
 docs/CacheVaryByQuerystringModule.md
 docs/CacheVaryByQuerystringModuleRequest.md
 docs/CancelReleaseRequest.md
+docs/Category.md
 docs/Certificate.md
 docs/CertificateCreate.md
 docs/CertificateRequest.md
@@ -378,6 +386,11 @@ docs/InputDataSourceRequest.md
 docs/InputInputDataSourceAttributes.md
 docs/InputInputDataSourceAttributesRequest.md
 docs/InputShared.md
+docs/Item.md
+docs/ItemCategoriesInner.md
+docs/ItemDetail.md
+docs/ItemPublisher.md
+docs/ItemResponse.md
 docs/JSONAPIErrorObject.md
 docs/JSONAPIErrorSource.md
 docs/KafkaEndpoint.md
@@ -398,6 +411,10 @@ docs/MTLS.md
 docs/MTLSConfig.md
 docs/MTLSConfigRequest.md
 docs/MTLSRequest.md
+docs/MarketplaceAcquisitionsAPI.md
+docs/MarketplaceCategoriesAPI.md
+docs/MarketplaceItemVersionsAPI.md
+docs/MarketplaceItemsAPI.md
 docs/NetworkList.md
 docs/NetworkListOriginShieldIPs.md
 docs/NetworkListOriginShieldIPsRetrieveResponse.md
@@ -458,6 +475,7 @@ docs/PaginatedApplicationList.md
 docs/PaginatedApplicationVersionList.md
 docs/PaginatedBucketList.md
 docs/PaginatedCacheSettingList.md
+docs/PaginatedCategoryList.md
 docs/PaginatedCertificateList.md
 docs/PaginatedCertificateRevocationList.md
 docs/PaginatedCertificateRevocationListVersionList.md
@@ -482,6 +500,7 @@ docs/PaginatedFirewallVersionList.md
 docs/PaginatedFunctionInstanceList.md
 docs/PaginatedFunctionSummaryList.md
 docs/PaginatedFunctionVersionList.md
+docs/PaginatedItemList.md
 docs/PaginatedNetworkListSummaryList.md
 docs/PaginatedNetworkListVersionList.md
 docs/PaginatedPolicyList.md
@@ -594,6 +613,8 @@ docs/PolicySessionTimeoutPolicyAPI.md
 docs/PromoteReleaseRequest.md
 docs/Protocols.md
 docs/ProtocolsRequest.md
+docs/PublishVersionRequest.md
+docs/PublishVersionRequestResourcesInner.md
 docs/Purge.md
 docs/PurgeAPI.md
 docs/PurgeRequest.md
@@ -699,6 +720,8 @@ docs/VariableVersionListItem.md
 docs/VariableVersionUpdateInputRequest.md
 docs/VariableVersionsAPI.md
 docs/VariablesAPI.md
+docs/Version.md
+docs/VersionResponse.md
 docs/WAF.md
 docs/WAFEngineSettingsAttributesField.md
 docs/WAFEngineSettingsAttributesFieldRequest.md
@@ -747,6 +770,9 @@ git_push.sh
 go.mod
 go.sum
 model_account_release.go
+model_acquire_item_request.go
+model_acquisition.go
+model_acquisition_response.go
 model_activate_release_request.go
 model_address.go
 model_address_load_balancer_module.go
@@ -827,6 +853,7 @@ model_cache_vary_by_devices_module_request.go
 model_cache_vary_by_querystring_module.go
 model_cache_vary_by_querystring_module_request.go
 model_cancel_release_request.go
+model_category.go
 model_certificate.go
 model_certificate_create.go
 model_certificate_request.go
@@ -1029,6 +1056,11 @@ model_input_data_source_request.go
 model_input_input_data_source_attributes.go
 model_input_input_data_source_attributes_request.go
 model_input_shared.go
+model_item.go
+model_item_categories_inner.go
+model_item_detail.go
+model_item_publisher.go
+model_item_response.go
 model_jsonapi_error_object.go
 model_jsonapi_error_source.go
 model_kafka_endpoint.go
@@ -1107,6 +1139,7 @@ model_paginated_application_list.go
 model_paginated_application_version_list.go
 model_paginated_bucket_list.go
 model_paginated_cache_setting_list.go
+model_paginated_category_list.go
 model_paginated_certificate_list.go
 model_paginated_certificate_revocation_list.go
 model_paginated_certificate_revocation_list_version_list.go
@@ -1131,6 +1164,7 @@ model_paginated_firewall_version_list.go
 model_paginated_function_instance_list.go
 model_paginated_function_summary_list.go
 model_paginated_function_version_list.go
+model_paginated_item_list.go
 model_paginated_network_list_summary_list.go
 model_paginated_network_list_version_list.go
 model_paginated_policy_list.go
@@ -1240,6 +1274,8 @@ model_policy_rule_request.go
 model_promote_release_request.go
 model_protocols.go
 model_protocols_request.go
+model_publish_version_request.go
+model_publish_version_request_resources_inner.go
 model_purge.go
 model_purge_request.go
 model_purge_response.go
@@ -1338,6 +1374,8 @@ model_variable_batch_update_item_request.go
 model_variable_version_create_input_request.go
 model_variable_version_list_item.go
 model_variable_version_update_input_request.go
+model_version.go
+model_version_response.go
 model_waf.go
 model_waf_engine_settings_attributes_field.go
 model_waf_engine_settings_attributes_field_request.go
@@ -1378,4 +1416,8 @@ model_workload_version_list.go
 model_workload_version_meta.go
 model_workload_version_revert_request.go
 response.go
+test/api_marketplace_acquisitions_test.go
+test/api_marketplace_categories_test.go
+test/api_marketplace_item_versions_test.go
+test/api_marketplace_items_test.go
 utils.go
