@@ -20,7 +20,7 @@ var _ MappedNullable = &AcquireItemRequest{}
 
 // AcquireItemRequest Without tag or version, the whole item under `latest`
 type AcquireItemRequest struct {
-	// Acquire the whole item under this tag: every published version, following the tag  * `latest` - latest
+	// Acquire the whole item, following latest: every published version and every named tag  * `latest` - latest
 	Tag *string `json:"tag,omitempty"`
 	// Acquire this version only, which the account keeps
 	Version *string `json:"version,omitempty"`

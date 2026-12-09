@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **LatestVersionChangelog** | Pointer to **string** | Changelog of that version | [optional] 
 **IsGlobal** | Pointer to **bool** | Every account has the item, following latest, without acquiring it | [optional] 
 **IsAcquired** | Pointer to **bool** | Whether the account has the item: acquired, or global | [optional] 
-**AcquiredTags** | Pointer to **[]string** | Tags the account follows, each giving the whole item | [optional] 
+**AcquiredTags** | Pointer to **[]string** | Tags the account reaches: latest and every named tag, when it follows the whole item | [optional] 
 **AcquiredVersions** | Pointer to **[]string** | Single versions the account acquired | [optional] 
 **CreatedAt** | Pointer to **string** | Creation date (ISO-8601) | [optional] 
 **LastModified** | Pointer to **string** | Last modification (ISO-8601) | [optional] 

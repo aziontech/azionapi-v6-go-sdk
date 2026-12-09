@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Tag** | Pointer to **string** | Acquire the whole item under this tag: every published version, following the tag  * &#x60;latest&#x60; - latest | [optional] 
+**Tag** | Pointer to **string** | Acquire the whole item, following latest: every published version and every named tag  * &#x60;latest&#x60; - latest | [optional] 
 **Version** | Pointer to **string** | Acquire this version only, which the account keeps | [optional] 
 
 ## Methods
