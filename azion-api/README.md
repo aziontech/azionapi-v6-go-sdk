@@ -316,6 +316,7 @@ Class | Method | HTTP request | Description
 *MarketplaceAcquisitionsAPI* | [**AcquireMarketplaceItem**](docs/MarketplaceAcquisitionsAPI.md#acquiremarketplaceitem) | **Post** /marketplace/items/{publisher}/{item}/acquisitions | Acquire an item
 *MarketplaceCategoriesAPI* | [**ListMarketplaceCategories**](docs/MarketplaceCategoriesAPI.md#listmarketplacecategories) | **Get** /marketplace/categories | List Categories
 *MarketplaceItemVersionsAPI* | [**PublishMarketplaceItemVersion**](docs/MarketplaceItemVersionsAPI.md#publishmarketplaceitemversion) | **Post** /marketplace/items/{publisher}/{item}/versions | Publish a version
+*MarketplaceItemVersionsAPI* | [**UpdateMarketplaceItemTag**](docs/MarketplaceItemVersionsAPI.md#updatemarketplaceitemtag) | **Put** /marketplace/items/{publisher}/{item}/tags/{tag} | Point a named tag
 *MarketplaceItemsAPI* | [**ListMarketplaceItems**](docs/MarketplaceItemsAPI.md#listmarketplaceitems) | **Get** /marketplace/items | List Items
 *MarketplaceItemsAPI* | [**RetrieveMarketplaceItem**](docs/MarketplaceItemsAPI.md#retrievemarketplaceitem) | **Get** /marketplace/items/{publisher}/{item} | Retrieve details of an Item
 *NetworkListVersionsAPI* | [**ArchiveNetworkListVersion**](docs/NetworkListVersionsAPI.md#archivenetworklistversion) | **Post** /workspace/network_lists/{network_list_id}/versions/{version_id}/archive | Archive a Network List version
@@ -729,6 +730,7 @@ Class | Method | HTTP request | Description
  - [MTLSConfig](docs/MTLSConfig.md)
  - [MTLSConfigRequest](docs/MTLSConfigRequest.md)
  - [MTLSRequest](docs/MTLSRequest.md)
+ - [MoveTagRequest](docs/MoveTagRequest.md)
  - [NetworkList](docs/NetworkList.md)
  - [NetworkListOriginShieldIPs](docs/NetworkListOriginShieldIPs.md)
  - [NetworkListOriginShieldIPsRetrieveResponse](docs/NetworkListOriginShieldIPsRetrieveResponse.md)
@@ -984,6 +986,8 @@ Class | Method | HTTP request | Description
  - [TOTPDeviceList](docs/TOTPDeviceList.md)
  - [TOTPDeviceResponse](docs/TOTPDeviceResponse.md)
  - [TOTPVerificationRequest](docs/TOTPVerificationRequest.md)
+ - [Tag](docs/Tag.md)
+ - [TagResponse](docs/TagResponse.md)
  - [Template](docs/Template.md)
  - [TemplateRequest](docs/TemplateRequest.md)
  - [TemplateResponse](docs/TemplateResponse.md)

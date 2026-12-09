@@ -52,7 +52,7 @@ type Item struct {
 	IsGlobal *bool `json:"is_global,omitempty"`
 	// Whether the account has the item: acquired, or global
 	IsAcquired *bool `json:"is_acquired,omitempty"`
-	// Tags the account follows, each giving the whole item
+	// Tags the account reaches: latest and every named tag, when it follows the whole item
 	AcquiredTags []string `json:"acquired_tags,omitempty"`
 	// Single versions the account acquired
 	AcquiredVersions []string `json:"acquired_versions,omitempty"`

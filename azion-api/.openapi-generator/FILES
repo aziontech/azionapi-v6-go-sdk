@@ -415,6 +415,7 @@ docs/MarketplaceAcquisitionsAPI.md
 docs/MarketplaceCategoriesAPI.md
 docs/MarketplaceItemVersionsAPI.md
 docs/MarketplaceItemsAPI.md
+docs/MoveTagRequest.md
 docs/NetworkList.md
 docs/NetworkListOriginShieldIPs.md
 docs/NetworkListOriginShieldIPsRetrieveResponse.md
@@ -680,6 +681,8 @@ docs/TOTPDevice.md
 docs/TOTPDeviceList.md
 docs/TOTPDeviceResponse.md
 docs/TOTPVerificationRequest.md
+docs/Tag.md
+docs/TagResponse.md
 docs/Template.md
 docs/TemplateRequest.md
 docs/TemplateResponse.md
@@ -1078,6 +1081,7 @@ model_lockout_policy_response.go
 model_login_request.go
 model_login_response.go
 model_mfa_token.go
+model_move_tag_request.go
 model_mtls.go
 model_mtls_config.go
 model_mtls_config_request.go
@@ -1331,6 +1335,8 @@ model_state_cache_module.go
 model_state_cache_module_request.go
 model_state_executed_response.go
 model_success_object_operation.go
+model_tag.go
+model_tag_response.go
 model_template.go
 model_template_request.go
 model_template_response.go
@@ -1418,8 +1424,4 @@ model_workload_version_list.go
 model_workload_version_meta.go
 model_workload_version_revert_request.go
 response.go
-test/api_marketplace_acquisitions_test.go
-test/api_marketplace_categories_test.go
-test/api_marketplace_item_versions_test.go
-test/api_marketplace_items_test.go
 utils.go
