@@ -36,6 +36,7 @@ type CertificateRequest struct {
 	Csr NullableString `json:"csr,omitempty"`
 	Challenge string `json:"challenge"`
 	Authority string `json:"authority"`
+	// Type and size of the private key the API generates. `rsa_2048` is deprecated.  * `rsa_2048` - 2048-bit RSA (deprecated) * `rsa_3072` - 3072-bit RSA * `rsa_4096` - 4096-bit RSA * `ecc_384` - 384-bit Prime Field Curve
 	KeyAlgorithm *string `json:"key_algorithm,omitempty"`
 	ProductVersion *string `json:"product_version,omitempty"`
 	LastEditor *string `json:"last_editor,omitempty"`

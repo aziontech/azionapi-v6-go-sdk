@@ -21,6 +21,7 @@ var _ MappedNullable = &ActivateReleaseRequest{}
 // ActivateReleaseRequest struct for ActivateReleaseRequest
 type ActivateReleaseRequest struct {
 	DeploymentVersionId *string `json:"deployment_version_id,omitempty"`
+	Canary *CanaryRequest `json:"canary,omitempty"`
 }
 
 // NewActivateReleaseRequest instantiates a new ActivateReleaseRequest object
@@ -72,6 +73,38 @@ func (o *ActivateReleaseRequest) SetDeploymentVersionId(v string) {
 	o.DeploymentVersionId = &v
 }
 
+// GetCanary returns the Canary field value if set, zero value otherwise.
+func (o *ActivateReleaseRequest) GetCanary() CanaryRequest {
+	if o == nil || IsNil(o.Canary) {
+		var ret CanaryRequest
+		return ret
+	}
+	return *o.Canary
+}
+
+// GetCanaryOk returns a tuple with the Canary field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActivateReleaseRequest) GetCanaryOk() (*CanaryRequest, bool) {
+	if o == nil || IsNil(o.Canary) {
+		return nil, false
+	}
+	return o.Canary, true
+}
+
+// HasCanary returns a boolean if a field has been set.
+func (o *ActivateReleaseRequest) HasCanary() bool {
+	if o != nil && !IsNil(o.Canary) {
+		return true
+	}
+
+	return false
+}
+
+// SetCanary gets a reference to the given CanaryRequest and assigns it to the Canary field.
+func (o *ActivateReleaseRequest) SetCanary(v CanaryRequest) {
+	o.Canary = &v
+}
+
 func (o ActivateReleaseRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -84,6 +117,9 @@ func (o ActivateReleaseRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DeploymentVersionId) {
 		toSerialize["deployment_version_id"] = o.DeploymentVersionId
+	}
+	if !IsNil(o.Canary) {
+		toSerialize["canary"] = o.Canary
 	}
 	return toSerialize, nil
 }

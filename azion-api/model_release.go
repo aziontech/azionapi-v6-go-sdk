@@ -38,6 +38,7 @@ type Release struct {
 	ReadyAt NullableTime `json:"ready_at,omitempty"`
 	LastError NullableReleaseLastError `json:"last_error,omitempty"`
 	TraceId *string `json:"trace_id,omitempty"`
+	Canary NullableReleaseCanary `json:"canary,omitempty"`
 }
 
 // NewRelease instantiates a new Release object
@@ -587,6 +588,48 @@ func (o *Release) SetTraceId(v string) {
 	o.TraceId = &v
 }
 
+// GetCanary returns the Canary field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Release) GetCanary() ReleaseCanary {
+	if o == nil || IsNil(o.Canary.Get()) {
+		var ret ReleaseCanary
+		return ret
+	}
+	return *o.Canary.Get()
+}
+
+// GetCanaryOk returns a tuple with the Canary field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Release) GetCanaryOk() (*ReleaseCanary, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Canary.Get(), o.Canary.IsSet()
+}
+
+// HasCanary returns a boolean if a field has been set.
+func (o *Release) HasCanary() bool {
+	if o != nil && o.Canary.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCanary gets a reference to the given NullableReleaseCanary and assigns it to the Canary field.
+func (o *Release) SetCanary(v ReleaseCanary) {
+	o.Canary.Set(&v)
+}
+// SetCanaryNil sets the value for Canary to be an explicit nil
+func (o *Release) SetCanaryNil() {
+	o.Canary.Set(nil)
+}
+
+// UnsetCanary ensures that no value is present for Canary, not even an explicit nil
+func (o *Release) UnsetCanary() {
+	o.Canary.Unset()
+}
+
 func (o Release) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -641,6 +684,9 @@ func (o Release) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TraceId) {
 		toSerialize["trace_id"] = o.TraceId
+	}
+	if o.Canary.IsSet() {
+		toSerialize["canary"] = o.Canary.Get()
 	}
 	return toSerialize, nil
 }

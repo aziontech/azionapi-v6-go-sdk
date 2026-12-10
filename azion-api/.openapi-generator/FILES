@@ -157,6 +157,7 @@ docs/CacheVaryByDevicesModule.md
 docs/CacheVaryByDevicesModuleRequest.md
 docs/CacheVaryByQuerystringModule.md
 docs/CacheVaryByQuerystringModuleRequest.md
+docs/CanaryRequest.md
 docs/CancelReleaseRequest.md
 docs/Category.md
 docs/Certificate.md
@@ -626,6 +627,7 @@ docs/QRadarEndpointRequest.md
 docs/Release.md
 docs/ReleaseAsyncResponse.md
 docs/ReleaseAsyncResponseData.md
+docs/ReleaseCanary.md
 docs/ReleaseCreateRequest.md
 docs/ReleaseCreateRequestResourcesInner.md
 docs/ReleaseCreateRequestResourcesInnerVersionId.md
@@ -856,6 +858,7 @@ model_cache_vary_by_devices_module.go
 model_cache_vary_by_devices_module_request.go
 model_cache_vary_by_querystring_module.go
 model_cache_vary_by_querystring_module_request.go
+model_canary_request.go
 model_cancel_release_request.go
 model_category.go
 model_certificate.go
@@ -1290,6 +1293,7 @@ model_q_radar_endpoint_request.go
 model_release.go
 model_release_async_response.go
 model_release_async_response_data.go
+model_release_canary.go
 model_release_create_request.go
 model_release_create_request_resources_inner.go
 model_release_create_request_resources_inner_version_id.go

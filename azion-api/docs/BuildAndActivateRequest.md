@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Resources** | [**[]BuildAndActivateRequestResourcesInner**](BuildAndActivateRequestResourcesInner.md) |  | 
 **Origin** | Pointer to [**ReleaseOrigin**](ReleaseOrigin.md) |  | [optional] 
 **DeploymentVersionId** | Pointer to **string** |  | [optional] 
+**Canary** | Pointer to [**CanaryRequest**](CanaryRequest.md) |  | [optional] 
 
 ## Methods
 
@@ -96,6 +97,31 @@ SetDeploymentVersionId sets DeploymentVersionId field to given value.
 `func (o *BuildAndActivateRequest) HasDeploymentVersionId() bool`
 
 HasDeploymentVersionId returns a boolean if a field has been set.
+
+### GetCanary
+
+`func (o *BuildAndActivateRequest) GetCanary() CanaryRequest`
+
+GetCanary returns the Canary field if non-nil, zero value otherwise.
+
+### GetCanaryOk
+
+`func (o *BuildAndActivateRequest) GetCanaryOk() (*CanaryRequest, bool)`
+
+GetCanaryOk returns a tuple with the Canary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanary
+
+`func (o *BuildAndActivateRequest) SetCanary(v CanaryRequest)`
+
+SetCanary sets Canary field to given value.
+
+### HasCanary
+
+`func (o *BuildAndActivateRequest) HasCanary() bool`
+
+HasCanary returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

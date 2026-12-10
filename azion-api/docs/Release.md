@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **ReadyAt** | Pointer to **NullableTime** |  | [optional] 
 **LastError** | Pointer to [**NullableReleaseLastError**](ReleaseLastError.md) |  | [optional] 
 **TraceId** | Pointer to **string** |  | [optional] 
+**Canary** | Pointer to [**NullableReleaseCanary**](ReleaseCanary.md) |  | [optional] 
 
 ## Methods
 
@@ -464,6 +465,41 @@ SetTraceId sets TraceId field to given value.
 
 HasTraceId returns a boolean if a field has been set.
 
+### GetCanary
+
+`func (o *Release) GetCanary() ReleaseCanary`
+
+GetCanary returns the Canary field if non-nil, zero value otherwise.
+
+### GetCanaryOk
+
+`func (o *Release) GetCanaryOk() (*ReleaseCanary, bool)`
+
+GetCanaryOk returns a tuple with the Canary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanary
+
+`func (o *Release) SetCanary(v ReleaseCanary)`
+
+SetCanary sets Canary field to given value.
+
+### HasCanary
+
+`func (o *Release) HasCanary() bool`
+
+HasCanary returns a boolean if a field has been set.
+
+### SetCanaryNil
+
+`func (o *Release) SetCanaryNil(b bool)`
+
+ SetCanaryNil sets the value for Canary to be an explicit nil
+
+### UnsetCanary
+`func (o *Release) UnsetCanary()`
+
+UnsetCanary ensures that no value is present for Canary, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
