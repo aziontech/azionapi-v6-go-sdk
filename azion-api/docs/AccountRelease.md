@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **ReadyAt** | Pointer to **NullableTime** |  | [optional] 
 **LastError** | Pointer to [**NullableReleaseLastError**](ReleaseLastError.md) |  | [optional] 
 **TraceId** | Pointer to **string** |  | [optional] 
+**Canary** | Pointer to [**NullableReleaseCanary**](ReleaseCanary.md) |  | [optional] 
 **DeploymentName** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
@@ -465,6 +466,41 @@ SetTraceId sets TraceId field to given value.
 
 HasTraceId returns a boolean if a field has been set.
 
+### GetCanary
+
+`func (o *AccountRelease) GetCanary() ReleaseCanary`
+
+GetCanary returns the Canary field if non-nil, zero value otherwise.
+
+### GetCanaryOk
+
+`func (o *AccountRelease) GetCanaryOk() (*ReleaseCanary, bool)`
+
+GetCanaryOk returns a tuple with the Canary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanary
+
+`func (o *AccountRelease) SetCanary(v ReleaseCanary)`
+
+SetCanary sets Canary field to given value.
+
+### HasCanary
+
+`func (o *AccountRelease) HasCanary() bool`
+
+HasCanary returns a boolean if a field has been set.
+
+### SetCanaryNil
+
+`func (o *AccountRelease) SetCanaryNil(b bool)`
+
+ SetCanaryNil sets the value for Canary to be an explicit nil
+
+### UnsetCanary
+`func (o *AccountRelease) UnsetCanary()`
+
+UnsetCanary ensures that no value is present for Canary, not even an explicit nil
 ### GetDeploymentName
 
 `func (o *AccountRelease) GetDeploymentName() string`

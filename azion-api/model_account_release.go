@@ -38,6 +38,7 @@ type AccountRelease struct {
 	ReadyAt NullableTime `json:"ready_at,omitempty"`
 	LastError NullableReleaseLastError `json:"last_error,omitempty"`
 	TraceId *string `json:"trace_id,omitempty"`
+	Canary NullableReleaseCanary `json:"canary,omitempty"`
 	DeploymentName NullableString `json:"deployment_name,omitempty"`
 }
 
@@ -588,6 +589,48 @@ func (o *AccountRelease) SetTraceId(v string) {
 	o.TraceId = &v
 }
 
+// GetCanary returns the Canary field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AccountRelease) GetCanary() ReleaseCanary {
+	if o == nil || IsNil(o.Canary.Get()) {
+		var ret ReleaseCanary
+		return ret
+	}
+	return *o.Canary.Get()
+}
+
+// GetCanaryOk returns a tuple with the Canary field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AccountRelease) GetCanaryOk() (*ReleaseCanary, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Canary.Get(), o.Canary.IsSet()
+}
+
+// HasCanary returns a boolean if a field has been set.
+func (o *AccountRelease) HasCanary() bool {
+	if o != nil && o.Canary.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCanary gets a reference to the given NullableReleaseCanary and assigns it to the Canary field.
+func (o *AccountRelease) SetCanary(v ReleaseCanary) {
+	o.Canary.Set(&v)
+}
+// SetCanaryNil sets the value for Canary to be an explicit nil
+func (o *AccountRelease) SetCanaryNil() {
+	o.Canary.Set(nil)
+}
+
+// UnsetCanary ensures that no value is present for Canary, not even an explicit nil
+func (o *AccountRelease) UnsetCanary() {
+	o.Canary.Unset()
+}
+
 // GetDeploymentName returns the DeploymentName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccountRelease) GetDeploymentName() string {
 	if o == nil || IsNil(o.DeploymentName.Get()) {
@@ -684,6 +727,9 @@ func (o AccountRelease) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TraceId) {
 		toSerialize["trace_id"] = o.TraceId
+	}
+	if o.Canary.IsSet() {
+		toSerialize["canary"] = o.Canary.Get()
 	}
 	if o.DeploymentName.IsSet() {
 		toSerialize["deployment_name"] = o.DeploymentName.Get()
