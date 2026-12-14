@@ -662,6 +662,7 @@ docs/S3EndpointRequest.md
 docs/SQLDatabaseAPI.md
 docs/SQLResult.md
 docs/SQLResultResponse.md
+docs/SQLStatementResult.md
 docs/SQLStatementsRequest.md
 docs/ScopeItem.md
 docs/ScopeItemRequest.md
@@ -1334,6 +1335,7 @@ model_splunk_endpoint.go
 model_splunk_endpoint_request.go
 model_sql_result.go
 model_sql_result_response.go
+model_sql_statement_result.go
 model_sql_statements_request.go
 model_state_cache_module.go
 model_state_cache_module_request.go

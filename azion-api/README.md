@@ -970,6 +970,7 @@ Class | Method | HTTP request | Description
  - [S3EndpointRequest](docs/S3EndpointRequest.md)
  - [SQLResult](docs/SQLResult.md)
  - [SQLResultResponse](docs/SQLResultResponse.md)
+ - [SQLStatementResult](docs/SQLStatementResult.md)
  - [SQLStatementsRequest](docs/SQLStatementsRequest.md)
  - [ScopeItem](docs/ScopeItem.md)
  - [ScopeItemRequest](docs/ScopeItemRequest.md)

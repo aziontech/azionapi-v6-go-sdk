@@ -28,8 +28,8 @@ type AWS4HMACAttributesRequest struct {
 	Service *string `json:"service,omitempty"`
 	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	AccessKey string `json:"access_key"`
-	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
-	SecretKey string `json:"secret_key"`
+	// Required on create, on the connector's first HMAC configuration and when access_key changes. Leave it out to keep the stored secret. Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
+	SecretKey *string `json:"secret_key,omitempty"`
 }
 
 type _AWS4HMACAttributesRequest AWS4HMACAttributesRequest
@@ -38,11 +38,10 @@ type _AWS4HMACAttributesRequest AWS4HMACAttributesRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAWS4HMACAttributesRequest(region string, accessKey string, secretKey string) *AWS4HMACAttributesRequest {
+func NewAWS4HMACAttributesRequest(region string, accessKey string) *AWS4HMACAttributesRequest {
 	this := AWS4HMACAttributesRequest{}
 	this.Region = region
 	this.AccessKey = accessKey
-	this.SecretKey = secretKey
 	return &this
 }
 
@@ -134,28 +133,36 @@ func (o *AWS4HMACAttributesRequest) SetAccessKey(v string) {
 	o.AccessKey = v
 }
 
-// GetSecretKey returns the SecretKey field value
+// GetSecretKey returns the SecretKey field value if set, zero value otherwise.
 func (o *AWS4HMACAttributesRequest) GetSecretKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.SecretKey) {
 		var ret string
 		return ret
 	}
-
-	return o.SecretKey
+	return *o.SecretKey
 }
 
-// GetSecretKeyOk returns a tuple with the SecretKey field value
+// GetSecretKeyOk returns a tuple with the SecretKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AWS4HMACAttributesRequest) GetSecretKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SecretKey) {
 		return nil, false
 	}
-	return &o.SecretKey, true
+	return o.SecretKey, true
 }
 
-// SetSecretKey sets field value
+// HasSecretKey returns a boolean if a field has been set.
+func (o *AWS4HMACAttributesRequest) HasSecretKey() bool {
+	if o != nil && !IsNil(o.SecretKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretKey gets a reference to the given string and assigns it to the SecretKey field.
 func (o *AWS4HMACAttributesRequest) SetSecretKey(v string) {
-	o.SecretKey = v
+	o.SecretKey = &v
 }
 
 func (o AWS4HMACAttributesRequest) MarshalJSON() ([]byte, error) {
@@ -173,7 +180,9 @@ func (o AWS4HMACAttributesRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["service"] = o.Service
 	}
 	toSerialize["access_key"] = o.AccessKey
-	toSerialize["secret_key"] = o.SecretKey
+	if !IsNil(o.SecretKey) {
+		toSerialize["secret_key"] = o.SecretKey
+	}
 	return toSerialize, nil
 }
 
@@ -184,7 +193,6 @@ func (o *AWS4HMACAttributesRequest) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"region",
 		"access_key",
-		"secret_key",
 	}
 
 	allProperties := make(map[string]interface{})
