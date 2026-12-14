@@ -33,6 +33,7 @@ type Workload struct {
 	Mtls *MTLS `json:"mtls,omitempty"`
 	// true requires the workload to be bound to a single-version environment, that is, an environment whose policy is not versioned_urls.
 	WorkloadDomainAllowAccess *bool `json:"workload_domain_allow_access,omitempty"`
+	// Internal domain of the workload. The edge serves it only when workload_domain_allow_access is true and the workload is bound to a single-version environment. Otherwise the workload is reached through the domains of its bindings, such as *.azion.run or a custom domain.
 	WorkloadDomain *string `json:"workload_domain,omitempty"`
 	Bindings []WorkloadBinding `json:"bindings,omitempty"`
 	ProductVersion *string `json:"product_version,omitempty"`

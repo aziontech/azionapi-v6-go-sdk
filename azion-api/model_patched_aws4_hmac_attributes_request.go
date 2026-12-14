@@ -26,7 +26,7 @@ type PatchedAWS4HMACAttributesRequest struct {
 	Service *string `json:"service,omitempty"`
 	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	AccessKey *string `json:"access_key,omitempty"`
-	// Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
+	// Required on create, on the connector's first HMAC configuration and when access_key changes. Leave it out to keep the stored secret. Cannot contain &, <, >, \" or ', nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused.
 	SecretKey *string `json:"secret_key,omitempty"`
 }
 

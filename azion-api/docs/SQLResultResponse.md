@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **State** | Pointer to **string** |  | [optional] 
-**Data** | [**SQLResult**](SQLResult.md) |  | 
+**Data** | [**[]SQLStatementResult**](SQLStatementResult.md) | One item per statement, in request order. The item is null for a statement that did not run because an earlier one failed. | 
 
 ## Methods
 
 ### NewSQLResultResponse
 
-`func NewSQLResultResponse(data SQLResult, ) *SQLResultResponse`
+`func NewSQLResultResponse(data []SQLStatementResult, ) *SQLResultResponse`
 
 NewSQLResultResponse instantiates a new SQLResultResponse object
 This constructor will assign default values to properties that have it defined,
@@ -53,20 +53,20 @@ HasState returns a boolean if a field has been set.
 
 ### GetData
 
-`func (o *SQLResultResponse) GetData() SQLResult`
+`func (o *SQLResultResponse) GetData() []SQLStatementResult`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *SQLResultResponse) GetDataOk() (*SQLResult, bool)`
+`func (o *SQLResultResponse) GetDataOk() (*[]SQLStatementResult, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *SQLResultResponse) SetData(v SQLResult)`
+`func (o *SQLResultResponse) SetData(v []SQLStatementResult)`
 
 SetData sets Data field to given value.
 

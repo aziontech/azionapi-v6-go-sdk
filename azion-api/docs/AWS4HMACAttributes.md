@@ -7,13 +7,12 @@ Name | Type | Description | Notes
 **Region** | **string** |  | 
 **Service** | Pointer to **string** |  | [optional] 
 **AccessKey** | **string** |  | 
-**SecretKey** | **string** |  | 
 
 ## Methods
 
 ### NewAWS4HMACAttributes
 
-`func NewAWS4HMACAttributes(region string, accessKey string, secretKey string, ) *AWS4HMACAttributes`
+`func NewAWS4HMACAttributes(region string, accessKey string, ) *AWS4HMACAttributes`
 
 NewAWS4HMACAttributes instantiates a new AWS4HMACAttributes object
 This constructor will assign default values to properties that have it defined,
@@ -91,26 +90,6 @@ and a boolean to check if the value has been set.
 `func (o *AWS4HMACAttributes) SetAccessKey(v string)`
 
 SetAccessKey sets AccessKey field to given value.
-
-
-### GetSecretKey
-
-`func (o *AWS4HMACAttributes) GetSecretKey() string`
-
-GetSecretKey returns the SecretKey field if non-nil, zero value otherwise.
-
-### GetSecretKeyOk
-
-`func (o *AWS4HMACAttributes) GetSecretKeyOk() (*string, bool)`
-
-GetSecretKeyOk returns a tuple with the SecretKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSecretKey
-
-`func (o *AWS4HMACAttributes) SetSecretKey(v string)`
-
-SetSecretKey sets SecretKey field to given value.
 
 
 
