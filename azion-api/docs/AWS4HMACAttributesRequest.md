@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Region** | **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
 **Service** | Pointer to **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 **AccessKey** | **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
-**SecretKey** | **string** | Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | 
+**SecretKey** | Pointer to **string** | Required on create, on the connector&#39;s first HMAC configuration and when access_key changes. Leave it out to keep the stored secret. Cannot contain &amp;, &lt;, &gt;, \&quot; or &#39;, nor the null character. Leading and trailing spaces are removed. Emoji and other characters above 3 bytes in UTF-8 are refused. | [optional] 
 
 ## Methods
 
 ### NewAWS4HMACAttributesRequest
 
-`func NewAWS4HMACAttributesRequest(region string, accessKey string, secretKey string, ) *AWS4HMACAttributesRequest`
+`func NewAWS4HMACAttributesRequest(region string, accessKey string, ) *AWS4HMACAttributesRequest`
 
 NewAWS4HMACAttributesRequest instantiates a new AWS4HMACAttributesRequest object
 This constructor will assign default values to properties that have it defined,
@@ -112,6 +112,11 @@ and a boolean to check if the value has been set.
 
 SetSecretKey sets SecretKey field to given value.
 
+### HasSecretKey
+
+`func (o *AWS4HMACAttributesRequest) HasSecretKey() bool`
+
+HasSecretKey returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

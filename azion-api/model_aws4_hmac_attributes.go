@@ -25,7 +25,6 @@ type AWS4HMACAttributes struct {
 	Region string `json:"region"`
 	Service *string `json:"service,omitempty"`
 	AccessKey string `json:"access_key"`
-	SecretKey string `json:"secret_key"`
 }
 
 type _AWS4HMACAttributes AWS4HMACAttributes
@@ -34,11 +33,10 @@ type _AWS4HMACAttributes AWS4HMACAttributes
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAWS4HMACAttributes(region string, accessKey string, secretKey string) *AWS4HMACAttributes {
+func NewAWS4HMACAttributes(region string, accessKey string) *AWS4HMACAttributes {
 	this := AWS4HMACAttributes{}
 	this.Region = region
 	this.AccessKey = accessKey
-	this.SecretKey = secretKey
 	return &this
 }
 
@@ -130,30 +128,6 @@ func (o *AWS4HMACAttributes) SetAccessKey(v string) {
 	o.AccessKey = v
 }
 
-// GetSecretKey returns the SecretKey field value
-func (o *AWS4HMACAttributes) GetSecretKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SecretKey
-}
-
-// GetSecretKeyOk returns a tuple with the SecretKey field value
-// and a boolean to check if the value has been set.
-func (o *AWS4HMACAttributes) GetSecretKeyOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.SecretKey, true
-}
-
-// SetSecretKey sets field value
-func (o *AWS4HMACAttributes) SetSecretKey(v string) {
-	o.SecretKey = v
-}
-
 func (o AWS4HMACAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -169,7 +143,6 @@ func (o AWS4HMACAttributes) ToMap() (map[string]interface{}, error) {
 		toSerialize["service"] = o.Service
 	}
 	toSerialize["access_key"] = o.AccessKey
-	toSerialize["secret_key"] = o.SecretKey
 	return toSerialize, nil
 }
 
@@ -180,7 +153,6 @@ func (o *AWS4HMACAttributes) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"region",
 		"access_key",
-		"secret_key",
 	}
 
 	allProperties := make(map[string]interface{})

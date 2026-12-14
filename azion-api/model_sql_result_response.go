@@ -23,7 +23,8 @@ var _ MappedNullable = &SQLResultResponse{}
 // SQLResultResponse struct for SQLResultResponse
 type SQLResultResponse struct {
 	State *string `json:"state,omitempty"`
-	Data SQLResult `json:"data"`
+	// One item per statement, in request order. The item is null for a statement that did not run because an earlier one failed.
+	Data []SQLStatementResult `json:"data"`
 }
 
 type _SQLResultResponse SQLResultResponse
@@ -32,7 +33,7 @@ type _SQLResultResponse SQLResultResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSQLResultResponse(data SQLResult) *SQLResultResponse {
+func NewSQLResultResponse(data []SQLStatementResult) *SQLResultResponse {
 	this := SQLResultResponse{}
 	this.Data = data
 	return &this
@@ -79,9 +80,9 @@ func (o *SQLResultResponse) SetState(v string) {
 }
 
 // GetData returns the Data field value
-func (o *SQLResultResponse) GetData() SQLResult {
+func (o *SQLResultResponse) GetData() []SQLStatementResult {
 	if o == nil {
-		var ret SQLResult
+		var ret []SQLStatementResult
 		return ret
 	}
 
@@ -90,15 +91,15 @@ func (o *SQLResultResponse) GetData() SQLResult {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *SQLResultResponse) GetDataOk() (*SQLResult, bool) {
+func (o *SQLResultResponse) GetDataOk() ([]SQLStatementResult, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Data, true
+	return o.Data, true
 }
 
 // SetData sets field value
-func (o *SQLResultResponse) SetData(v SQLResult) {
+func (o *SQLResultResponse) SetData(v []SQLStatementResult) {
 	o.Data = v
 }
 

@@ -20,12 +20,18 @@ import (
 // checks if the SQLResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SQLResult{}
 
-// SQLResult struct for SQLResult
+// SQLResult Result of one statement, as the SQL Server (libsql-server) returns it.
 type SQLResult struct {
-	// List of column names
-	Columns []interface{} `json:"columns"`
-	// List of result rows
-	Rows []interface{} `json:"rows"`
+	// Column names, in order. Empty for a statement that returns no rows.
+	Columns []string `json:"columns"`
+	// One list of values per row, in column order. A value is an integer, a number, a string, null, or an object {\"base64\": \"...\"} for a blob.
+	Rows [][]interface{} `json:"rows"`
+	// Rows the statement read.
+	RowsRead *int64 `json:"rows_read,omitempty"`
+	// Rows the statement wrote.
+	RowsWritten *int64 `json:"rows_written,omitempty"`
+	// Time the statement took, in milliseconds.
+	QueryDurationMs *float64 `json:"query_duration_ms,omitempty"`
 }
 
 type _SQLResult SQLResult
@@ -34,7 +40,7 @@ type _SQLResult SQLResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSQLResult(columns []interface{}, rows []interface{}) *SQLResult {
+func NewSQLResult(columns []string, rows [][]interface{}) *SQLResult {
 	this := SQLResult{}
 	this.Columns = columns
 	this.Rows = rows
@@ -50,9 +56,9 @@ func NewSQLResultWithDefaults() *SQLResult {
 }
 
 // GetColumns returns the Columns field value
-func (o *SQLResult) GetColumns() []interface{} {
+func (o *SQLResult) GetColumns() []string {
 	if o == nil {
-		var ret []interface{}
+		var ret []string
 		return ret
 	}
 
@@ -61,7 +67,7 @@ func (o *SQLResult) GetColumns() []interface{} {
 
 // GetColumnsOk returns a tuple with the Columns field value
 // and a boolean to check if the value has been set.
-func (o *SQLResult) GetColumnsOk() ([]interface{}, bool) {
+func (o *SQLResult) GetColumnsOk() ([]string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,14 +75,14 @@ func (o *SQLResult) GetColumnsOk() ([]interface{}, bool) {
 }
 
 // SetColumns sets field value
-func (o *SQLResult) SetColumns(v []interface{}) {
+func (o *SQLResult) SetColumns(v []string) {
 	o.Columns = v
 }
 
 // GetRows returns the Rows field value
-func (o *SQLResult) GetRows() []interface{} {
+func (o *SQLResult) GetRows() [][]interface{} {
 	if o == nil {
-		var ret []interface{}
+		var ret [][]interface{}
 		return ret
 	}
 
@@ -85,7 +91,7 @@ func (o *SQLResult) GetRows() []interface{} {
 
 // GetRowsOk returns a tuple with the Rows field value
 // and a boolean to check if the value has been set.
-func (o *SQLResult) GetRowsOk() ([]interface{}, bool) {
+func (o *SQLResult) GetRowsOk() ([][]interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -93,8 +99,104 @@ func (o *SQLResult) GetRowsOk() ([]interface{}, bool) {
 }
 
 // SetRows sets field value
-func (o *SQLResult) SetRows(v []interface{}) {
+func (o *SQLResult) SetRows(v [][]interface{}) {
 	o.Rows = v
+}
+
+// GetRowsRead returns the RowsRead field value if set, zero value otherwise.
+func (o *SQLResult) GetRowsRead() int64 {
+	if o == nil || IsNil(o.RowsRead) {
+		var ret int64
+		return ret
+	}
+	return *o.RowsRead
+}
+
+// GetRowsReadOk returns a tuple with the RowsRead field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SQLResult) GetRowsReadOk() (*int64, bool) {
+	if o == nil || IsNil(o.RowsRead) {
+		return nil, false
+	}
+	return o.RowsRead, true
+}
+
+// HasRowsRead returns a boolean if a field has been set.
+func (o *SQLResult) HasRowsRead() bool {
+	if o != nil && !IsNil(o.RowsRead) {
+		return true
+	}
+
+	return false
+}
+
+// SetRowsRead gets a reference to the given int64 and assigns it to the RowsRead field.
+func (o *SQLResult) SetRowsRead(v int64) {
+	o.RowsRead = &v
+}
+
+// GetRowsWritten returns the RowsWritten field value if set, zero value otherwise.
+func (o *SQLResult) GetRowsWritten() int64 {
+	if o == nil || IsNil(o.RowsWritten) {
+		var ret int64
+		return ret
+	}
+	return *o.RowsWritten
+}
+
+// GetRowsWrittenOk returns a tuple with the RowsWritten field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SQLResult) GetRowsWrittenOk() (*int64, bool) {
+	if o == nil || IsNil(o.RowsWritten) {
+		return nil, false
+	}
+	return o.RowsWritten, true
+}
+
+// HasRowsWritten returns a boolean if a field has been set.
+func (o *SQLResult) HasRowsWritten() bool {
+	if o != nil && !IsNil(o.RowsWritten) {
+		return true
+	}
+
+	return false
+}
+
+// SetRowsWritten gets a reference to the given int64 and assigns it to the RowsWritten field.
+func (o *SQLResult) SetRowsWritten(v int64) {
+	o.RowsWritten = &v
+}
+
+// GetQueryDurationMs returns the QueryDurationMs field value if set, zero value otherwise.
+func (o *SQLResult) GetQueryDurationMs() float64 {
+	if o == nil || IsNil(o.QueryDurationMs) {
+		var ret float64
+		return ret
+	}
+	return *o.QueryDurationMs
+}
+
+// GetQueryDurationMsOk returns a tuple with the QueryDurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SQLResult) GetQueryDurationMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.QueryDurationMs) {
+		return nil, false
+	}
+	return o.QueryDurationMs, true
+}
+
+// HasQueryDurationMs returns a boolean if a field has been set.
+func (o *SQLResult) HasQueryDurationMs() bool {
+	if o != nil && !IsNil(o.QueryDurationMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetQueryDurationMs gets a reference to the given float64 and assigns it to the QueryDurationMs field.
+func (o *SQLResult) SetQueryDurationMs(v float64) {
+	o.QueryDurationMs = &v
 }
 
 func (o SQLResult) MarshalJSON() ([]byte, error) {
@@ -109,6 +211,15 @@ func (o SQLResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["columns"] = o.Columns
 	toSerialize["rows"] = o.Rows
+	if !IsNil(o.RowsRead) {
+		toSerialize["rows_read"] = o.RowsRead
+	}
+	if !IsNil(o.RowsWritten) {
+		toSerialize["rows_written"] = o.RowsWritten
+	}
+	if !IsNil(o.QueryDurationMs) {
+		toSerialize["query_duration_ms"] = o.QueryDurationMs
+	}
 	return toSerialize, nil
 }
 
