@@ -52,17 +52,17 @@ type EnvironmentVersion struct {
 	ReadyAt NullableTime `json:"ready_at,omitempty"`
 	// When a build was triggered.
 	BuildAt NullableTime `json:"build_at,omitempty"`
-	// Comment provided when triggering the build.
+	// Comment of the build, such as the one a revert writes. It is cleared when the Version is built again without one.
 	BuildComment NullableString `json:"build_comment,omitempty"`
-	// When the build was canceled.
+	// When the build was canceled, or null. It is cleared when the Version is built again.
 	CancelAt NullableTime `json:"cancel_at,omitempty"`
-	// Comment provided when cancelling the build.
+	// Comment provided when the build was canceled. It is cleared when the Version is built again.
 	CancelComment NullableString `json:"cancel_comment,omitempty"`
 	// When this version was archived.
 	ArchivedAt NullableTime `json:"archived_at,omitempty"`
 	// Comment provided when archiving.
 	ArchiveComment NullableString `json:"archive_comment,omitempty"`
-	// Last build error details.
+	// Error of the last failed operation on this Version, or null. It is cleared when the Version is built again.
 	LastError map[string]interface{} `json:"last_error,omitempty"`
 	// Trace ID of the last operation on this version, or null.
 	TraceId NullableString `json:"trace_id,omitempty"`
