@@ -491,7 +491,7 @@ func main() {
 	pageSize := int32(56) // int32 | A numeric value that indicates the number of items per page. (optional)
 	search := "search_example" // string | A search term to filter results. Searches across the following fields: id, deployment_name. (optional)
 	state := []string{"Inner_example"} // []string | Filter by state (accepts comma-separated values). (optional)
-	trafficRole := "trafficRole_example" // string | Filter by traffic role. `active` returns the Releases that serve traffic. (optional)
+	trafficRole := "trafficRole_example" // string | Filter by traffic role, case-insensitive. `active` returns the Releases that serve traffic. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -525,7 +525,7 @@ Name | Type | Description  | Notes
  **pageSize** | **int32** | A numeric value that indicates the number of items per page. | 
  **search** | **string** | A search term to filter results. Searches across the following fields: id, deployment_name. | 
  **state** | **[]string** | Filter by state (accepts comma-separated values). | 
- **trafficRole** | **string** | Filter by traffic role. &#x60;active&#x60; returns the Releases that serve traffic. | 
+ **trafficRole** | **string** | Filter by traffic role, case-insensitive. &#x60;active&#x60; returns the Releases that serve traffic. | 
 
 ### Return type
 
@@ -572,7 +572,7 @@ func main() {
 	page := int64(789) // int64 | A page number within the paginated result set. (optional)
 	pageSize := int32(56) // int32 | A numeric value that indicates the number of items per page. (optional)
 	state := []string{"Inner_example"} // []string | Filter by state (accepts comma-separated values). (optional)
-	trafficRole := "trafficRole_example" // string | Filter by traffic role. `active` returns the Releases that serve traffic. (optional)
+	trafficRole := "trafficRole_example" // string | Filter by traffic role, case-insensitive. `active` returns the Releases that serve traffic. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -607,7 +607,7 @@ Name | Type | Description  | Notes
  **page** | **int64** | A page number within the paginated result set. | 
  **pageSize** | **int32** | A numeric value that indicates the number of items per page. | 
  **state** | **[]string** | Filter by state (accepts comma-separated values). | 
- **trafficRole** | **string** | Filter by traffic role. &#x60;active&#x60; returns the Releases that serve traffic. | 
+ **trafficRole** | **string** | Filter by traffic role, case-insensitive. &#x60;active&#x60; returns the Releases that serve traffic. | 
 
 ### Return type
 

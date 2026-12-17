@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int64** |  | [optional] 
-**VersionId** | Pointer to **string** |  | [optional] 
+**VersionId** | Pointer to **string** | The Version the Deployment points at. When a PATCH or PUT builds a &#x60;strategy_defaults&#x60; change, this is the Version being built. If the latest Version is &#x60;error&#x60; or &#x60;canceled&#x60; after an install, it is rebuilt in place and keeps its &#x60;version_id&#x60;. Otherwise a new Version is created. | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **BindingPolicy** | Pointer to **string** | * &#x60;STRICT&#x60; - STRICT * &#x60;FLEXIBLE&#x60; - FLEXIBLE | [optional] 
