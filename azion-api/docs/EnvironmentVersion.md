@@ -24,12 +24,12 @@ Name | Type | Description | Notes
 **Snapshot** | Pointer to **map[string]interface{}** | Data of the version. | [optional] 
 **ReadyAt** | Pointer to **NullableTime** | When this version became ready. | [optional] 
 **BuildAt** | Pointer to **NullableTime** | When a build was triggered. | [optional] 
-**BuildComment** | Pointer to **NullableString** | Comment provided when triggering the build. | [optional] 
-**CancelAt** | Pointer to **NullableTime** | When the build was canceled. | [optional] 
-**CancelComment** | Pointer to **NullableString** | Comment provided when cancelling the build. | [optional] 
+**BuildComment** | Pointer to **NullableString** | Comment of the build, such as the one a revert writes. It is cleared when the Version is built again without one. | [optional] 
+**CancelAt** | Pointer to **NullableTime** | When the build was canceled, or null. It is cleared when the Version is built again. | [optional] 
+**CancelComment** | Pointer to **NullableString** | Comment provided when the build was canceled. It is cleared when the Version is built again. | [optional] 
 **ArchivedAt** | Pointer to **NullableTime** | When this version was archived. | [optional] 
 **ArchiveComment** | Pointer to **NullableString** | Comment provided when archiving. | [optional] 
-**LastError** | Pointer to **map[string]interface{}** | Last build error details. | [optional] 
+**LastError** | Pointer to **map[string]interface{}** | Error of the last failed operation on this Version, or null. It is cleared when the Version is built again. | [optional] 
 **TraceId** | Pointer to **NullableString** | Trace ID of the last operation on this version, or null. | [optional] 
 
 ## Methods
