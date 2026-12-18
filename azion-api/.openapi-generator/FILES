@@ -215,6 +215,8 @@ docs/ConnectorVersionsAPI.md
 docs/ConnectorsAPI.md
 docs/Credential.md
 docs/CredentialCreateRequest.md
+docs/CredentialRead.md
+docs/CredentialReadResponse.md
 docs/CredentialResponse.md
 docs/CustomPage.md
 docs/CustomPageRequest.md
@@ -484,7 +486,7 @@ docs/PaginatedCertificateRevocationListVersionList.md
 docs/PaginatedCertificateVersionList.md
 docs/PaginatedConnectorList.md
 docs/PaginatedConnectorVersionList.md
-docs/PaginatedCredentialList.md
+docs/PaginatedCredentialReadList.md
 docs/PaginatedCustomPageList.md
 docs/PaginatedCustomPageVersionList.md
 docs/PaginatedDataSourceList.md
@@ -914,6 +916,8 @@ model_connector_version_list.go
 model_connector_version_meta.go
 model_credential.go
 model_credential_create_request.go
+model_credential_read.go
+model_credential_read_response.go
 model_credential_response.go
 model_custom_page.go
 model_custom_page_request.go
@@ -1155,7 +1159,7 @@ model_paginated_certificate_revocation_list_version_list.go
 model_paginated_certificate_version_list.go
 model_paginated_connector_list.go
 model_paginated_connector_version_list.go
-model_paginated_credential_list.go
+model_paginated_credential_read_list.go
 model_paginated_custom_page_list.go
 model_paginated_custom_page_version_list.go
 model_paginated_data_source_list.go

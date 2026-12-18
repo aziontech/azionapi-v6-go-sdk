@@ -553,7 +553,7 @@ func (r ApiListCredentialsRequest) Search(search string) ApiListCredentialsReque
 	return r
 }
 
-func (r ApiListCredentialsRequest) Execute() (*PaginatedCredentialList, *http.Response, error) {
+func (r ApiListCredentialsRequest) Execute() (*PaginatedCredentialReadList, *http.Response, error) {
 	return r.ApiService.ListCredentialsExecute(r)
 }
 
@@ -573,13 +573,13 @@ func (a *StorageCredentialsAPIService) ListCredentials(ctx context.Context) ApiL
 }
 
 // Execute executes the request
-//  @return PaginatedCredentialList
-func (a *StorageCredentialsAPIService) ListCredentialsExecute(r ApiListCredentialsRequest) (*PaginatedCredentialList, *http.Response, error) {
+//  @return PaginatedCredentialReadList
+func (a *StorageCredentialsAPIService) ListCredentialsExecute(r ApiListCredentialsRequest) (*PaginatedCredentialReadList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *PaginatedCredentialList
+		localVarReturnValue  *PaginatedCredentialReadList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StorageCredentialsAPIService.ListCredentials")
@@ -812,7 +812,7 @@ func (r ApiRetrieveCredentialRequest) Fields(fields string) ApiRetrieveCredentia
 	return r
 }
 
-func (r ApiRetrieveCredentialRequest) Execute() (*CredentialResponse, *http.Response, error) {
+func (r ApiRetrieveCredentialRequest) Execute() (*CredentialReadResponse, *http.Response, error) {
 	return r.ApiService.RetrieveCredentialExecute(r)
 }
 
@@ -834,13 +834,13 @@ func (a *StorageCredentialsAPIService) RetrieveCredential(ctx context.Context, c
 }
 
 // Execute executes the request
-//  @return CredentialResponse
-func (a *StorageCredentialsAPIService) RetrieveCredentialExecute(r ApiRetrieveCredentialRequest) (*CredentialResponse, *http.Response, error) {
+//  @return CredentialReadResponse
+func (a *StorageCredentialsAPIService) RetrieveCredentialExecute(r ApiRetrieveCredentialRequest) (*CredentialReadResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CredentialResponse
+		localVarReturnValue  *CredentialReadResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StorageCredentialsAPIService.RetrieveCredential")

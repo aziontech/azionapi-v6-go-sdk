@@ -14,6 +14,8 @@ package azionapi
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Credential type satisfies the MappedNullable interface at compile time
@@ -22,10 +24,10 @@ var _ MappedNullable = &Credential{}
 // Credential struct for Credential
 type Credential struct {
 	Id *int64 `json:"id,omitempty"`
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 	AccessKey *string `json:"access_key,omitempty"`
 	SecretKey *string `json:"secret_key,omitempty"`
-	Capabilities []string `json:"capabilities,omitempty"`
+	Capabilities []string `json:"capabilities"`
 	Buckets []string `json:"buckets,omitempty"`
 	ExpirationDate *time.Time `json:"expiration_date,omitempty"`
 	LastEditor NullableString `json:"last_editor,omitempty"`
@@ -33,12 +35,16 @@ type Credential struct {
 	LastModified *time.Time `json:"last_modified,omitempty"`
 }
 
+type _Credential Credential
+
 // NewCredential instantiates a new Credential object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCredential() *Credential {
+func NewCredential(name string, capabilities []string) *Credential {
 	this := Credential{}
+	this.Name = name
+	this.Capabilities = capabilities
 	return &this
 }
 
@@ -82,36 +88,28 @@ func (o *Credential) SetId(v int64) {
 	o.Id = &v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *Credential) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *Credential) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *Credential) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *Credential) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
 // GetAccessKey returns the AccessKey field value if set, zero value otherwise.
@@ -178,34 +176,26 @@ func (o *Credential) SetSecretKey(v string) {
 	o.SecretKey = &v
 }
 
-// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
+// GetCapabilities returns the Capabilities field value
 func (o *Credential) GetCapabilities() []string {
-	if o == nil || IsNil(o.Capabilities) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Capabilities
 }
 
-// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
+// GetCapabilitiesOk returns a tuple with the Capabilities field value
 // and a boolean to check if the value has been set.
 func (o *Credential) GetCapabilitiesOk() ([]string, bool) {
-	if o == nil || IsNil(o.Capabilities) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Capabilities, true
 }
 
-// HasCapabilities returns a boolean if a field has been set.
-func (o *Credential) HasCapabilities() bool {
-	if o != nil && !IsNil(o.Capabilities) {
-		return true
-	}
-
-	return false
-}
-
-// SetCapabilities gets a reference to the given []string and assigns it to the Capabilities field.
+// SetCapabilities sets field value
 func (o *Credential) SetCapabilities(v []string) {
 	o.Capabilities = v
 }
@@ -393,18 +383,14 @@ func (o Credential) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
+	toSerialize["name"] = o.Name
 	if !IsNil(o.AccessKey) {
 		toSerialize["access_key"] = o.AccessKey
 	}
 	if !IsNil(o.SecretKey) {
 		toSerialize["secret_key"] = o.SecretKey
 	}
-	if !IsNil(o.Capabilities) {
-		toSerialize["capabilities"] = o.Capabilities
-	}
+	toSerialize["capabilities"] = o.Capabilities
 	if !IsNil(o.Buckets) {
 		toSerialize["buckets"] = o.Buckets
 	}
@@ -421,6 +407,43 @@ func (o Credential) ToMap() (map[string]interface{}, error) {
 		toSerialize["last_modified"] = o.LastModified
 	}
 	return toSerialize, nil
+}
+
+func (o *Credential) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"name",
+		"capabilities",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCredential := _Credential{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varCredential)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Credential(varCredential)
+
+	return err
 }
 
 type NullableCredential struct {

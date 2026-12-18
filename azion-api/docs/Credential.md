@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int64** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
+**Name** | **string** |  | 
 **AccessKey** | Pointer to **string** |  | [optional] 
 **SecretKey** | Pointer to **string** |  | [optional] 
-**Capabilities** | Pointer to **[]string** |  | [optional] 
+**Capabilities** | **[]string** |  | 
 **Buckets** | Pointer to **[]string** |  | [optional] 
 **ExpirationDate** | Pointer to **time.Time** |  | [optional] 
 **LastEditor** | Pointer to **NullableString** |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewCredential
 
-`func NewCredential() *Credential`
+`func NewCredential(name string, capabilities []string, ) *Credential`
 
 NewCredential instantiates a new Credential object
 This constructor will assign default values to properties that have it defined,
@@ -78,11 +78,6 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
-### HasName
-
-`func (o *Credential) HasName() bool`
-
-HasName returns a boolean if a field has been set.
 
 ### GetAccessKey
 
@@ -153,11 +148,6 @@ and a boolean to check if the value has been set.
 
 SetCapabilities sets Capabilities field to given value.
 
-### HasCapabilities
-
-`func (o *Credential) HasCapabilities() bool`
-
-HasCapabilities returns a boolean if a field has been set.
 
 ### GetBuckets
 
