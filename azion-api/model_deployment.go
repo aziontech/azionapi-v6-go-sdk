@@ -22,6 +22,7 @@ var _ MappedNullable = &Deployment{}
 // Deployment struct for Deployment
 type Deployment struct {
 	Id *int64 `json:"id,omitempty"`
+	// The Version the Deployment points at. When a PATCH or PUT builds a `strategy_defaults` change, this is the Version being built. If the latest Version is `error` or `canceled` after an install, it is rebuilt in place and keeps its `version_id`. Otherwise a new Version is created.
 	VersionId *string `json:"version_id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
