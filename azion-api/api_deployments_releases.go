@@ -1498,7 +1498,7 @@ func (r ApiListAccountReleasesRequest) State(state []string) ApiListAccountRelea
 	return r
 }
 
-// Filter by traffic role. &#x60;active&#x60; returns the Releases that serve traffic.
+// Filter by traffic role, case-insensitive. &#x60;active&#x60; returns the Releases that serve traffic.
 func (r ApiListAccountReleasesRequest) TrafficRole(trafficRole string) ApiListAccountReleasesRequest {
 	r.trafficRole = &trafficRole
 	return r
@@ -1760,7 +1760,7 @@ func (r ApiListReleasesRequest) State(state []string) ApiListReleasesRequest {
 	return r
 }
 
-// Filter by traffic role. &#x60;active&#x60; returns the Releases that serve traffic.
+// Filter by traffic role, case-insensitive. &#x60;active&#x60; returns the Releases that serve traffic.
 func (r ApiListReleasesRequest) TrafficRole(trafficRole string) ApiListReleasesRequest {
 	r.trafficRole = &trafficRole
 	return r
